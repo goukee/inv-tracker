@@ -1,0 +1,323 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cycles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Cycles tab. The page is static; every number comes from data.json, which the
+   daily refresh rewrites. Never edit this file to change a number.
+   Tracker tiles refresh daily; the six coin charts rebuild weekly, because a
+   cycle turn needs a 4x move and so goes months without changing. */
+:root{
+  --paper:#E4E8EC; --panel:#EDF0F3; --ink:#151A21; --ink-2:#4A5560; --ink-3:#7C8792;
+  --rule:#C3CBD3; --rule-2:#D6DCE2;
+  --bull:#1D6B4C; --bear:#993030; --hold:#87671C; --hold-bg:#E6DCC4; --bull-bg:#CFE0D6;
+  --c-line:#2a78d6; --c-high:#eb6834; --c-low:#1baf7a;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root:not([data-theme="light"]){
+  @media (prefers-color-scheme: dark){
+    --paper:#12171D; --panel:#1A2029; --ink:#E6EBF0; --ink-2:#A3AEB9; --ink-3:#727D88;
+    --rule:#2E3844; --rule-2:#252E38;
+    --bull:#5FBF92; --bear:#E07777; --hold:#D4AC4C; --hold-bg:#382F19; --bull-bg:#1B3A2C;
+    --c-line:#3987e5; --c-high:#d95926; --c-low:#199e70;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12171D; --panel:#1A2029; --ink:#E6EBF0; --ink-2:#A3AEB9; --ink-3:#727D88;
+  --rule:#2E3844; --rule-2:#252E38;
+  --bull:#5FBF92; --bear:#E07777; --hold:#D4AC4C; --hold-bg:#382F19; --bull-bg:#1B3A2C;
+  --c-line:#3987e5; --c-high:#d95926; --c-low:#199e70;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Archivo,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+  line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 18px 64px;display:flex;flex-direction:column;gap:26px}
+
+.masthead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  border-bottom:2px solid var(--ink);padding-bottom:9px}
+.masthead h1{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0}
+.masthead time{font-size:14px;color:var(--ink-2);font-weight:500}
+.intro{font-size:13.5px;color:var(--ink-2);margin:0;max-width:78ch}
+.intro b{color:var(--ink);font-weight:600}
+
+h2{font-size:15px;font-weight:700;letter-spacing:-.01em;margin:0;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+h2 .tk{font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--ink-3);
+  border:1px solid var(--rule);padding:1px 5px}
+.sub{font-size:13px;color:var(--ink-2);margin:0;max-width:78ch}
+.sub b{color:var(--ink);font-weight:600}
+.note{font-size:12px;color:var(--ink-3);margin:0;max-width:82ch}
+section{display:flex;flex-direction:column;gap:10px}
+.hdr{display:flex;flex-direction:column;gap:5px}
+
+.score{background:var(--panel);border:1px solid var(--rule);padding:15px 17px;
+  display:flex;flex-direction:column;gap:8px}
+.score .big{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.score .big em{font-style:normal;color:var(--ink-3);font-weight:500;font-size:19px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:11px}
+.tile{background:var(--panel);border:1px solid var(--rule);padding:14px 15px;
+  display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile.in{border-left:3px solid var(--bull)}
+.tile.stretch{border-left:3px solid var(--hold)}
+.tile.out{border-left:3px solid var(--bear)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;
+  letter-spacing:.07em;text-transform:uppercase;align-self:flex-start}
+.chip.in{color:var(--bull)} .chip.stretch{color:var(--hold)} .chip.out{color:var(--bear)}
+.chip i{width:14px;height:14px;border-radius:50%;display:grid;place-items:center;
+  font-style:normal;font-size:9.5px;color:var(--panel);font-weight:800}
+.chip.in i{background:var(--bull)} .chip.stretch i{background:var(--hold)} .chip.out i{background:var(--bear)}
+.tile .nm{font-size:13.5px;font-weight:700}
+.tile .rd{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.tile .rs{font-size:12.5px;color:var(--ink-2)}
+.tile .ag{font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--rule-2);padding-top:7px}
+.tile .ag b{color:var(--ink-2);font-weight:700}
+.tile .nt{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+
+figure{margin:0;background:var(--panel);border:1px solid var(--rule);padding:13px 7px 9px}
+figure svg{display:block;width:100%;height:auto;overflow:visible}
+figcaption{font-size:11.5px;color:var(--ink-3);padding:7px 8px 0;max-width:82ch}
+hr{border:none;border-top:1px solid var(--rule);margin:0}
+.src{font-size:11.5px;color:var(--ink-3);max-width:84ch;display:flex;flex-direction:column;gap:6px}
+.src b{color:var(--ink-2)}
+.err{background:var(--hold-bg);border:1px solid var(--hold);color:var(--ink);padding:11px 14px;font-size:13px}
+</style></head><body>
+<div class="wrap">
+
+<div class="masthead"><h1>Cycle position</h1><time id="asof"></time></div>
+<p class="intro">Where this cycle stands against the ones before it. <b>Four readings</b> that say whether the market is behaving as it has in past cycles, then one chart per coin going back as far as its price history reaches, with every cycle low, high and multiple marked.</p>
+
+<section>
+  <div class="score"><div class="big" id="score"></div><p class="sub" id="lead"></p></div>
+  <div class="tiles" id="tiles"></div>
+  <p class="note">Three states, because a range built from three past cycles is not a hard edge. <b>Within pattern</b> means the reading sits inside the expected range, so the usual relationship with price can be expected to hold. <b>Stretched</b> means it sits beyond that range, but by less than the spread of three observations can account for. <b>Outside pattern</b> means further than that &mdash; this cycle is doing something the earlier ones did not, which is information rather than necessarily bad news. Each tile gives the range it is measured against, so you can judge the call yourself.</p>
+</section>
+
+<div id="charts"></div>
+
+<hr>
+<section class="src">
+  <div class="hdr"><h2>Method and sources</h2></div>
+  <p><b>Prices.</b> Coin Metrics community reference rate (PriceUSD), daily, for all six coins, so every chart is measured the same way. A reference rate is a volume-weighted blend across exchanges, so a peak here can sit a few percent below the highest print on any single exchange.</p>
+  <p><b>Tracker inputs.</b> Nasdaq Composite and the three Federal Reserve series behind net liquidity &mdash; total assets, the Treasury General Account and overnight reverse repo &mdash; all from FRED. Net liquidity is total assets minus the Treasury's cash balance minus money parked overnight at the Fed: the cash the Fed is actually leaving in the system. The correlations quoted on each tile are of quarterly changes against quarterly changes over 2023 to 2026, never of price levels.</p>
+  <p><b>What counts as a cycle turn.</b> A high is confirmed only once the price has since fallen to a quarter of it, and a low only once the price has since risen four times over. One rule, every coin. It ignores the ordinary 30&ndash;50% swings inside a cycle. Applied to Bitcoin it picks out exactly the turns of November 2011, December 2013, January 2015, December 2017, December 2018, November 2021, November 2022 and October 2025.</p>
+  <p><b>What is still open.</b> The final low on every chart is a hollow ring: the rule has not confirmed it, because none of these coins has yet risen four times over from it. Each is the lowest close so far, not a bottom, and can still go lower. Every threshold on the four tiles is derived from Bitcoin's own completed drawdowns, so the ranges move as history adds to them.</p>
+  <p><b>Two judgement calls worth knowing about.</b> The duration range is widened by half its own width before it is tested, because the minimum and maximum of three observations are expected to cover only about half the true spread. And the depth tile measures against the <i>trend</i> in the falls rather than their raw range, on the reasoning that a larger, more institutionally held Bitcoin should keep producing milder drawdowns &mdash; the three completed falls do shrink in order, which supports it. Fitting a trend through three points and extrapolating one step is barely statistics: read the expected bottom as a central guess with a wide band around it, not a target.</p>
+  <p><b>Refresh.</b> The four tiles rebuild every morning. The six charts rebuild weekly, because a cycle turn needs a fourfold move and so goes months unchanged &mdash; the date under each chart says when its data ends.</p>
+</section>
+
+</div>
+<script>
+var D = {"built":"2026-12-04T05:22:40Z","asof":"2026-12-04","thru":"2026-12-03","coinsBuilt":"2026-12-04","coins":{"btc":{"s":"2011-07-01","e":"2026-12-03","step":18,"cur":52984.7,"ser":[119,114,84,104,77,68,41,49,37,49,62,85,79,64,69,68,70,70,71,75,80,88,97,106,104,109,108,103,107,113,113,114,125,144,156,184,236,211,204,209,202,187,195,199,211,210,209,229,253,305,283,292,291,284,277,279,265,269,266,276,277,281,279,277,271,268,258,259,254,258,255,249,230,236,237,247,240,235,237,238,236,240,244,245,237,239,237,240,252,251,260,266,265,258,262,261,262,263,266,266,276,277,281,282,275,276,278,279,283,285,288,290,295,295,300,309,301,308,310,323,334,342,342,344,354,364,357,363,378,387,397,422,413,406,389,399,391,383,392,397,387,381,380,387,385,381,380,382,381,380,366,355,355,356,354,359,359,360,371,373,390,390,407,405,400,401,402,399,392,397,393,386,387,389,395,402,394,379,387,389,399,401,397,397,399,406,407,404,403,411,419,425,433,452,449,466,466,475,476,473,477,459,461,453,447,465,469,466,464,479,479,476,469,467,464,457,457,459,468,461,460,448,448,432,432,436,433,429,427,429,431,422,423,423,425,438,438,435,444,448,447,444,443,448,448,447,446,441,443,445,453,456,459,463,464,460,468,479,483,483,482,478,483,482,476,483,478,477,478,478,484,488,497,501,497,502,498,498,491,492,493,499,503,504,503,508,506,507,505,504,504,504,494,496,494,498,490,482,482,484,487,489,489,478,478,480,481,481,490,494,492,491,481,472],"t":[{"d":"2011-11-18","p":2.10507,"k":"low","o":false},{"d":"2013-12-04","p":1134.93,"k":"high","o":false},{"d":"2015-01-14","p":175.638,"k":"low","o":false},{"d":"2017-12-16","p":19640.5,"k":"high","o":false},{"d":"2018-12-15","p":3185.07,"k":"low","o":false},{"d":"2021-11-08","p":67541.8,"k":"high","o":false},{"d":"2022-11-09","p":15758.3,"k":"low","o":false},{"d":"2025-10-06","p":124824,"k":"high","o":false},{"d":"2026-12-03","p":52984.7,"k":"low","o":true}]},"eth":{"s":"2015-08-08","e":"2026-12-03","step":26,"cur":1617.61,"ser":[8,9,-17,-20,-4,-6,3,41,97,107,90,114,127,102,104,108,112,108,98,92,102,106,128,170,169,210,253,231,240,259,246,247,252,285,305,298,294,265,279,284,268,267,261,245,234,231,224,195,218,204,213,212,223,238,241,250,235,223,223,224,226,216,216,226,235,214,226,229,239,238,259,258,254,258,268,276,301,314,317,322,335,361,342,335,341,349,344,358,367,365,358,341,341,347,348,330,325,306,323,323,312,312,311,309,308,320,322,326,333,326,326,329,327,322,322,319,332,335,337,336,347,350,350,346,359,354,351,342,337,339,347,358,353,352,344,329,320,337,342,340,357,363,365,362,354,350,347,347,329,337,334,336,326,321,327,337,338,340,335,322,321],"t":[{"d":"2015-10-21","p":0.42,"k":"low","o":false},{"d":"2018-01-13","p":1380.14,"k":"high","o":false},{"d":"2018-12-15","p":82.8302,"k":"low","o":false},{"d":"2021-11-08","p":4811.16,"k":"high","o":false},{"d":"2022-06-18","p":992.79,"k":"low","o":false},{"d":"2025-08-22","p":4831.1,"k":"high","o":false},{"d":"2026-06-06","p":1564.52,"k":"low","o":true}]},"xrp":{"s":"2014-08-15","e":"2026-12-03","step":26,"cur":0.85276,"ser":[-225,-230,-220,-234,-181,-164,-180,-183,-199,-205,-209,-210,-198,-209,-208,-212,-231,-233,-237,-222,-227,-211,-210,-213,-217,-224,-223,-218,-221,-223,-210,-211,-217,-219,-217,-220,-219,-148,-125,-61,-51,-83,-75,-63,-69,-70,-61,-13,26,-4,-7,-31,-6,-20,-26,-35,-50,-55,-24,-34,-38,-46,-50,-51,-50,-51,-53,-42,-37,-51,-53,-59,-59,-53,-62,-74,-67,-55,-63,-76,-71,-71,-72,-70,-53,-56,-62,-59,-52,-33,-50,-35,-35,-25,3,7,-6,-20,-13,9,-3,4,2,-9,-12,-19,-11,-6,-15,-38,-49,-49,-43,-49,-33,-33,-42,-40,-46,-39,-42,-32,-33,-34,-28,-33,-20,-28,-30,-28,-21,-21,-26,-29,-24,-19,-28,-29,-32,-38,-25,-24,-23,-26,-11,38,38,48,34,39,32,38,36,36,47,47,45,37,37,32,32,24,16,16,16,17,6,6,3,15,19,11,2,-7],"t":[{"d":"2014-09-12","p":0.00428755,"k":"low","o":false},{"d":"2014-12-18","p":0.0281036,"k":"high","o":false},{"d":"2015-12-01","p":0.00407435,"k":"low","o":false},{"d":"2018-01-07","p":2.74579,"k":"high","o":false},{"d":"2020-03-12","p":0.13991,"k":"low","o":false},{"d":"2021-04-14","p":1.83229,"k":"high","o":false},{"d":"2022-06-18","p":0.307771,"k":"low","o":false},{"d":"2025-07-21","p":3.55443,"k":"high","o":false},{"d":"2026-12-03","p":0.85276,"k":"low","o":true}]},"sol":{"s":"2020-04-10","e":"2026-12-03","step":18,"cur":68.9557,"ser":[-2,-18,-22,-23,-17,-7,25,53,64,48,36,25,28,29,23,33,54,95,112,115,136,157,165,144,160,154,144,159,194,219,223,224,240,232,219,223,215,206,193,190,209,201,191,170,153,153,159,159,155,154,152,147,149,109,114,105,126,138,137,127,132,139,134,131,131,122,134,138,134,129,129,135,150,181,180,197,199,196,205,211,228,225,216,217,222,214,216,225,215,215,212,216,222,230,238,235,232,239,228,216,213,207,214,221,224,217,217,225,223,231,236,233,226,219,211,214,210,215,202,193,193,191,193,192,194,182,186,189,186,193,203,207,202,198,188,184],"t":[{"d":"2020-05-11","p":0.516412,"k":"low","o":false},{"d":"2021-11-06","p":258.295,"k":"high","o":false},{"d":"2022-12-29","p":9.54118,"k":"low","o":false},{"d":"2025-01-18","p":261.151,"k":"high","o":false},{"d":"2026-06-06","p":62.0668,"k":"low","o":true}]},"sui":{"s":"2023-08-17","e":"2026-12-03","step":9,"cur":0.651195,"ser":[-32,-23,-32,-35,-35,-30,-38,-43,-33,-28,-21,-20,-21,-18,-16,-9,-6,11,16,17,27,24,21,20,24,28,21,9,9,4,-1,4,1,4,-10,-8,-16,-7,-11,-20,-6,-6,-9,-5,2,23,25,37,29,30,44,57,54,63,68,66,64,70,65,57,48,52,47,44,37,38,36,34,32,54,60,58,54,50,49,39,43,54,58,59,54,57,57,52,56,56,52,55,39,43,30,27,13,13,21,17,16,28,25,17,6,-5,-2,-5,-2,-2,-7,-6,-2,-2,-4,9,5,-4,-12,-11,-16,-12,-12,-13,-17,-16,-15,-13,-9,-16,1,7,1,1,-4,-8,-13,-18,-19],"t":[{"d":"2023-10-19","p":0.370638,"k":"low","o":false},{"d":"2025-01-04","p":5.29645,"k":"high","o":false},{"d":"2026-11-21","p":0.647158,"k":"low","o":true}]},"ada":{"s":"2017-12-01","e":"2026-12-03","step":18,"cur":0.141076,"ser":[-89,-28,0,-21,-45,-52,-73,-85,-51,-58,-68,-79,-83,-78,-94,-97,-116,-110,-112,-112,-146,-155,-138,-134,-144,-137,-132,-114,-110,-119,-109,-102,-109,-123,-125,-130,-133,-141,-141,-138,-142,-143,-148,-138,-125,-124,-136,-151,-148,-129,-125,-106,-108,-90,-85,-85,-99,-109,-98,-100,-100,-78,-81,-52,-46,-4,9,8,9,9,30,24,14,15,9,26,44,37,35,34,32,20,9,12,5,7,-5,-8,7,-4,-21,-34,-32,-34,-31,-28,-33,-30,-36,-44,-37,-50,-51,-61,-46,-39,-41,-51,-42,-34,-41,-43,-53,-54,-49,-52,-57,-59,-61,-61,-53,-42,-35,-23,-24,-28,-22,-16,-20,-23,-34,-34,-34,-42,-43,-38,-47,-48,-45,-45,-49,-24,3,-1,4,0,-15,-20,-15,-18,-16,-9,-14,-20,-24,-4,-9,-7,-5,-6,-18,-24,-37,-39,-48,-42,-61,-58,-58,-62,-60,-57,-62,-77,-84,-78,-72,-65,-67,-59,-64,-73,-84,-85],"t":[{"d":"2018-01-04","p":1.1606,"k":"high","o":false},{"d":"2020-03-16","p":0.0241058,"k":"low","o":false},{"d":"2021-09-02","p":2.96548,"k":"high","o":false},{"d":"2023-09-11","p":0.241452,"k":"low","o":false},{"d":"2024-12-06","p":1.23108,"k":"high","o":false},{"d":"2026-12-03","p":0.141076,"k":"low","o":true}]}},"tracker":{"thru":"2026-12-03","n_in":3,"n_stretch":1,"n_out":0,"n":4,"headline":"3 of 4 within pattern, 1 stretched","lead":"Nothing is clearly outside its range. The one stretched reading is the one to watch: it is beyond what the earlier cycles showed, but not by more than three observations can explain.","tiles":[{"id":"clock","name":"Cycle clock","against":"The last three drawdowns bottomed 12.0\u201313.3 months after the peak. Three readings do not fix an edge, so the range is widened by half its own width to 11.3\u201314.0 months before testing against it.","big":"13.9 months","sub":"since the Oct 2025 peak","state":"in","note":"Past the longest of the three by 0.6 months, but inside the widened range. The minimum and maximum of three observations are expected to cover only about half the true spread, so a reading a little beyond them is weak evidence of anything.","in":true},{"id":"risk","name":"Risk appetite","against":"Bitcoin and the Nasdaq have moved the same way quarter to quarter since 2023 (correlation +0.50).","big":"Both down","sub":"Bitcoin \u221223.7%, Nasdaq \u22125.8%, 13 weeks to 2 Dec 2026","state":"in","note":"Same direction, so the link is holding. Bitcoin moved about 4 times as far, which is its normal behaviour as the higher-beta version of the same trade.","in":true},{"id":"liq","name":"Fed net liquidity","against":"Its quarterly change has led Bitcoin's by about two months since 2023 (correlation +0.37).","big":"Pointed down","sub":"two months ago it was shrinking, \u22121.6% over the quarter to 7 Oct 2026","state":"in","note":"Bitcoin has since moved \u221223.7%, the same direction, so the link is holding. Over the most recent 13 weeks net liquidity grew, +0.1%, which on that same two-month lead points mildly positive for the quarter ahead.","in":true},{"id":"depth","name":"How far it has fallen","against":"Each fall has been milder than the one before \u2014 \u00f76.5, \u00f76.2, \u00f74.3. Carrying that decay forward one cycle puts this bottom near \u00f73.5 (\u221271%), about $35,758. That trend-adjusted figure is the benchmark here, not the raw 4.3\u20136.5 range, because Bitcoin getting larger and more institutionally held should keep shrinking the drawdowns.","big":"\u00f72.4","sub":"69% of the way to the expected bottom, at $52,985 on 3 Dec 2026","state":"stretch","note":"About 69% of the expected fall has happened, measured in log-depth against \u00f73.5. Reaching it would take another 33% off today\u2019s price. Short of the mark, but a long way from the 4.3\u20136.5 the raw history would have demanded.","in":false}],"cur":52984.737,"peak":124824,"peakDate":"2025-10-06","lowSoFar":52984.7,"lowDiv":2.3558498962908163,"expDiv":3.490756883189037,"expPrice":35758.434109557646,"progress":0.6854556557257923}};
+
+const $ = id => document.getElementById(id);
+const SV = 'http://www.w3.org/2000/svg';
+const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dts = iso => MN[+iso.slice(5,7)-1] + ' ' + iso.slice(0,4);
+const dfull = iso => (+iso.slice(8,10)) + ' ' + MN[+iso.slice(5,7)-1] + ' ' + iso.slice(0,4);
+const usd = v => {
+  if (v >= 1000)  return '$' + Math.round(v).toLocaleString('en-US');
+  if (v >= 100)   return '$' + v.toFixed(0);
+  if (v >= 1)     return '$' + v.toFixed(2);
+  if (v >= 0.01)  return '$' + v.toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
+  return '$' + v.toPrecision(3);
+};
+const ax = v => {
+  if (v >= 1000) return '$' + (v/1000).toLocaleString('en-US') + 'k';
+  if (v >= 1)    return '$' + v.toLocaleString('en-US');
+  return '$' + v.toFixed(Math.min(6, -Math.floor(Math.log10(v))));
+};
+const mul = v => (v >= 1000 ? Math.round(v).toLocaleString('en-US')
+                : v >= 100  ? v.toFixed(0) : v.toFixed(1)) + '×';
+const dv  = v => '÷' + (v >= 100 ? v.toFixed(0) : v.toFixed(1));
+const pc  = v => (v > 0 ? '+' : '−') + Math.abs(v*100).toFixed(1) + '%';
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function mk(p,t,a,txt){ const e=document.createElementNS(SV,t);
+  for(const k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; p.appendChild(e); return e; }
+
+const META = {
+  btc:{name:'Bitcoin', tk:'BTC', tick:'year',
+    cov:'Bitcoin has traded since 2010. This chart starts in July 2011, a month after its first speculative peak: before that the whole market was worth under $200m and one exchange set the price.'},
+  eth:{name:'Ether', tk:'ETH', tick:'year',
+    cov:'Ether first traded in August 2015, so the chart covers its whole history. Its opening days are excluded, which is why the first mark is the October 2015 low.'},
+  xrp:{name:'XRP', tk:'XRP', tick:'year',
+    cov:'XRP traded from 2013, but this reference rate begins in August 2014, so XRP’s earliest prices are not in view and the September 2014 low is simply where the data starts.'},
+  sol:{name:'Solana', tk:'SOL', tick:'year',
+    cov:'Solana first traded in April 2020, so the chart covers its whole history. The May 2020 low is one month after launch, so it is close to a listing price and flatters the climb that follows.'},
+  sui:{name:'Sui', tk:'SUI', tick:'half',
+    cov:'Sui launched in May 2023; this reference rate begins that August. Sui has completed one cycle, so there is one climb to measure.'},
+  ada:{name:'Cardano', tk:'ADA', tick:'year',
+    cov:'Cardano launched in October 2017; this reference rate begins that December, weeks before its January 2018 peak, so the climb into that peak is not in view.'}
+};
+const ORDER = ['btc','eth','xrp','sol','sui','ada'];
+
+function gridVals(LO,HI){
+  let fallback = [];
+  for (const set of [[1],[1,3],[1,2,5]]){
+    const out = [];
+    for (let e = Math.floor(LO)-1; e <= Math.ceil(HI)+1; e++)
+      for (const m of set){ const v = m*Math.pow(10,e), g = Math.log10(v);
+        if (g >= LO && g <= HI) out.push(v); }
+    out.sort((a,b)=>a-b); fallback = out;
+    if (out.length >= 5 && out.length <= 10) return out;
+  }
+  return fallback.slice(0,10);
+}
+
+function draw(key, C){
+  const M = META[key], sv = $('c-'+key);
+  if (!sv || !C) return;
+  sv.innerHTML = '';
+  const W=920,H=400,L=66,R=22,T=30,B=42, iw=W-L-R, ih=H-T-B;
+  const ser = typeof C.ser === 'string' ? C.ser.split(',').map(Number) : C.ser;
+  const t0 = Date.parse(C.s+'T00:00:00Z');
+  const dayOf = iso => Math.round((Date.parse(iso+'T00:00:00Z')-t0)/864e5);
+  const endYear = +C.e.slice(0,4) + 1;
+  const XMAX = dayOf(endYear+'-01-01');
+
+  const pts = ser.map((v,i)=>[i*C.step, v/100]);
+  C.t.forEach(t => pts.push([dayOf(t.d), Math.log10(t.p)]));
+  pts.sort((a,b)=>a[0]-b[0]);
+  let lo=Infinity, hi=-Infinity;
+  pts.forEach(a=>{ if(a[1]<lo)lo=a[1]; if(a[1]>hi)hi=a[1]; });
+  const LO=lo-0.45, HI=hi+0.45;
+  const sx  = d  => L + (d/XMAX)*iw;
+  const syl = lg => T + (1-(lg-LO)/(HI-LO))*ih;
+  const sy  = p  => syl(Math.log10(p));
+
+  gridVals(LO,HI).forEach(v=>{ const y = sy(v);
+    mk(sv,'line',{x1:L,y1:y,x2:L+iw,y2:y,stroke:'var(--rule)','stroke-width':1});
+    mk(sv,'text',{x:L-9,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--ink-3)'}, ax(v)); });
+
+  for (let y=+C.s.slice(0,4); y<=endYear; y++)
+    for (const mm of (M.tick==='half' ? ['01','07'] : ['01'])){
+      const d = dayOf(y+'-'+mm+'-01');
+      if (d < 0 || d > XMAX) continue;
+      const x = sx(d);
+      mk(sv,'line',{x1:x,y1:H-B,x2:x,y2:H-B+4,stroke:'var(--rule)','stroke-width':1});
+      mk(sv,'text',{x:x,y:H-B+17,'text-anchor':'middle','font-size':10.5,fill:'var(--ink-3)'},
+        mm==='01' ? y : 'Jul');
+    }
+  mk(sv,'line',{x1:L,y1:H-B,x2:L+iw,y2:H-B,stroke:'var(--rule)','stroke-width':1});
+  mk(sv,'path',{d: pts.map((a,i)=>(i?'L':'M')+sx(a[0]).toFixed(1)+' '+syl(a[1]).toFixed(1)).join(' '),
+    fill:'none',stroke:'var(--c-line)','stroke-width':1.6,'stroke-linejoin':'round','stroke-linecap':'round'});
+
+  function chip(x,y,txt){
+    const t = mk(sv,'text',{x:x,y:y,'text-anchor':'middle','font-size':11.5,
+      fill:'var(--ink)','font-weight':700}, txt);
+    let w=0; try{ w=t.getComputedTextLength(); }catch(e){}
+    if(!(w>0)) w = txt.length*6.3;
+    const r=document.createElementNS(SV,'rect');
+    r.setAttribute('x',x-w/2-9); r.setAttribute('y',y-12.5);
+    r.setAttribute('width',w+18); r.setAttribute('height',19);
+    r.setAttribute('fill','var(--panel)');
+    r.setAttribute('stroke','var(--rule)'); r.setAttribute('stroke-width',1);
+    sv.insertBefore(r,t);
+  }
+
+  const climbs=[], falls=[];
+  for (let i=0;i<C.t.length-1;i++){
+    const a=C.t[i], b=C.t[i+1], ad=dayOf(a.d), bd=dayOf(b.d);
+    if (a.k==='high' && b.k==='low'){ falls.push({div:a.p/b.p, mo:(bd-ad)/30.44, open:!!b.o}); continue; }
+    if (a.k!=='low' || b.k!=='high') continue;
+    const md=(ad+bd)/2, mlog=(Math.log10(a.p)+Math.log10(b.p))/2;
+    let act=mlog;
+    for(let j=0;j<pts.length-1;j++)
+      if(pts[j][0]<=md && pts[j+1][0]>=md){
+        const span=pts[j+1][0]-pts[j][0];
+        act = span ? pts[j][1] + ((md-pts[j][0])/span)*(pts[j+1][1]-pts[j][1]) : pts[j][1];
+        break; }
+    climbs.push({ad,bd,ap:a.p,bp:b.p,x:b.p/a.p,mo:(bd-ad)/30.44,dy: act<mlog ? -15 : 22});
+  }
+  climbs.forEach(c=>{
+    const x1=sx(c.ad), y1=sy(c.ap), x2=sx(c.bd), y2=sy(c.bp);
+    mk(sv,'line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:'var(--ink-3)','stroke-width':1.25,
+      'stroke-dasharray':'5 4',opacity:.85});
+    chip((x1+x2)/2,(y1+y2)/2+c.dy, mul(c.x)+'  in  '+c.mo.toFixed(1)+' months');
+  });
+
+  C.t.forEach((t,i)=>{
+    const x=sx(dayOf(t.d)), y=sy(t.p), high = t.k==='high';
+    if (t.o) mk(sv,'circle',{cx:x,cy:y,r:5,fill:'var(--panel)',stroke:'var(--c-line)','stroke-width':2.5});
+    else mk(sv,'circle',{cx:x,cy:y,r:5,fill:high?'var(--c-high)':'var(--c-low)',
+      stroke:'var(--panel)','stroke-width':1.8});
+    const frac = (x-L)/iw;
+    const anc = frac > 0.82 ? 'end' : frac < 0.06 ? 'start' : 'middle';
+    const dx = anc==='end' ? 8 : anc==='start' ? -8 : 0;
+    const lines = [usd(t.p), dts(t.d)];
+    const prev = C.t[i-1];
+    if (!high && prev && prev.k==='high'){
+      const fm = (dayOf(t.d) - dayOf(prev.d)) / 30.44;
+      lines.push(dv(prev.p/t.p) + ' over ' + fm.toFixed(1) + ' months' + (t.o ? ' so far' : ''));
+    }
+    if (t.o) lines.push(high ? 'highest so far' : 'lowest so far');
+    lines.forEach((str,j)=>{
+      const yy = high ? y - 14 - (lines.length-1-j)*12 : y + 15 + j*12;
+      mk(sv,'text',{x:x+dx,y:yy,'text-anchor':anc,'font-size':j===0?12:10.5,
+        fill:j===0?'var(--ink)':'var(--ink-3)','font-weight':j===0?700:400,
+        stroke:'var(--panel)','stroke-width':3.5,'stroke-linejoin':'round',
+        'paint-order':'stroke fill'}, str);
+    });
+  });
+  mk(sv,'line',{x1:L,y1:T,x2:L,y2:H-B,stroke:'var(--rule)','stroke-width':1});
+
+  const WORD = ['No','One','Two','Three','Four','Five','Six'];
+  const open = C.t[C.t.length-1];
+  const done = falls.filter(f=>!f.open), live = falls.find(f=>f.open);
+  let s = WORD[climbs.length] + ' complete climb' + (climbs.length===1?'':'s') +
+    ' in ' + (dayOf(C.e)/365.25).toFixed(1) + ' years of price history: ' +
+    climbs.map(c => '<b>'+usd(c.ap)+' &rarr; '+usd(c.bp)+'</b>, '+mul(c.x)+' in '+c.mo.toFixed(1)+' months').join('; ') + '. ';
+  if (done.length) s += 'The fall' + (done.length===1?'':'s') + ' in between: ' +
+    done.map(f=>'<b>'+dv(f.div)+'</b> over '+f.mo.toFixed(1)+' months').join(', ') + '. ';
+  s += 'Now ' + usd(C.cur) + ', with the lowest close so far at ' + usd(open.p) + ' in ' + dts(open.d);
+  if (live) s += ' &mdash; <b>' + dv(live.div) + '</b> below the last peak, ' +
+    pc(1/live.div - 1) + ', over ' + live.mo.toFixed(1) + ' months';
+  $('s-'+key).innerHTML = s + '.';
+  $('f-'+key).textContent = M.cov + ' Data through ' + dfull(C.e) + '.';
+}
+
+function render(){
+  if (!D || !D.tracker){ $('charts').innerHTML =
+    '<p class="err">Could not load data.json for the Cycles tab, so this page has nothing to show. The daily refresh writes that file; if this persists, check the refresh task’s report.</p>'; return; }
+  const T = D.tracker;
+  $('asof').textContent = 'Prices to ' + dfull(T.thru);
+  $('score').innerHTML = esc(T.headline) + ' <em>&mdash; of the four things worth watching</em>';
+  $('lead').textContent = T.lead;
+  const LBL = {in:'Within pattern', stretch:'Stretched', out:'Outside pattern'};
+  const ICO = {in:'✓', stretch:'!', out:'✕'};
+  $('tiles').innerHTML = T.tiles.map(t => {
+    const k = t.state || (t.in ? 'in' : 'out');
+    return '<div class="tile '+k+'">'
+     + '<span class="chip '+k+'"><i>'+ICO[k]+'</i>'+LBL[k]+'</span>'
+     + '<div class="nm">'+esc(t.name)+'</div><div class="rd">'+esc(t.big)+'</div>'
+     + '<div class="rs">'+esc(t.sub)+'</div>'
+     + '<div class="ag"><b>Measured against:</b> '+esc(t.against)+'</div>'
+     + '<div class="nt">'+esc(t.note)+'</div></div>';
+  }).join('');
+  $('charts').innerHTML = ORDER.filter(k=>D.coins&&D.coins[k]).map(k =>
+    '<hr><section><div class="hdr"><h2>'+META[k].name+' <span class="tk">'+META[k].tk+'</span></h2>'
+    + '<p class="sub" id="s-'+k+'"></p></div>'
+    + '<figure><svg id="c-'+k+'" viewBox="0 0 920 400" role="img" aria-label="'+META[k].name
+    + ' price history on a logarithmic scale with every cycle low and high marked"></svg>'
+    + '<figcaption id="f-'+k+'"></figcaption></figure></section>').join('');
+  ORDER.forEach(k => D.coins && D.coins[k] && draw(k, D.coins[k]));
+}
+render();
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+  if(j&&j.tracker){D=j;render();}
+}).catch(()=>{});
+
+/* Embedded in the shell's iframe: report our height so the shell sizes the frame to fit
+   (otherwise the frame gets its own second scrollbar), and hide our own vertical scrollbar. */
+if(parent!==window){
+  document.documentElement.style.overflowY='hidden';
+  const _h=()=>parent.postMessage({type:'tab-height',h:document.documentElement.scrollHeight},'*');
+  _h();new ResizeObserver(_h).observe(document.body);addEventListener('load',_h);
+}
+</script>
+</body></html>

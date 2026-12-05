@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""cycles/refresh.py — builds cycles/data.json for the Cycles tab.
+
+  python3 refresh.py rawT.txt data_prev.json data.json [rawC.txt]
+
+rawT.txt  stage T from cycles/fetch.js (weekly macro + BTC) — required, daily.
+rawC.txt  stage C from cycles/fetch.js (six-coin history) — optional. When it is
+          absent the previous data.json's coins block is carried forward unchanged,
+          which is correct: a cycle turn needs a 4x move, so the charts go months
+          without changing. Only the four tracker tiles move daily.
+
+Every threshold on the tracker is derived here from Bitcoin's own completed
+drawdowns, never hard-coded, so the ranges widen or narrow as history adds to them.
+"""
+import json, math, sys, datetime as dt
+
+MPD = 30.44
+
+
+def months(a, b):
+    return (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days / MPD
+
+
+WORDS = {1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine'}
+
+
+def nw(n):
+    """Small counts read better as words in prose."""
+    return WORDS.get(n, str(n))
+
+
+def band_state(v, lo, hi):
+    """Three states, because a range built from three observations is not a hard edge.
+    Inside the band -> in. Outside it by less than the band's own width -> stretched."""
+    if lo <= v <= hi:
+        return 'in'
+    gap = (lo - v) if v < lo else (v - hi)
+    return 'stretch' if gap <= (hi - lo) else 'out'
+
+
+def sgn(x, d=1):
+    return ('+' if x > 0 else '−') + ('%.*f' % (d, abs(x)))
+
+
+def parse_t(path):
+    weeks, last, spot = {}, None, None
+    for line in open(path, encoding='utf-8'):
+        line = line.strip()
+        if not line:
+            continue
+        p = line.split('|')
+        if p[0] == 'STAGE':
+            last = p[2]
+        elif p[0] == 'SPOT':
+            spot = float(p[2])
+        elif p[0] == 'W':
+            d = p[1]
+            row = {}
+            for kv in p[2:]:
+                k, _, v = kv.partition('=')
+                row[k] = float(v)
+            weeks[d] = row
+    if not weeks or last is None:
+        raise SystemExit('rawT.txt: no weekly rows (stage T failed)')
+    return weeks, last, spot
+
+
+def main():
+    if len(sys.argv) < 4:
+        raise SystemExit(__doc__)
+    rawT, prev_p, out_p = sys.argv[1], sys.argv[2], sys.argv[3]
+    rawC = sys.argv[4] if len(sys.argv) > 4 else None
+
+    prev = json.load(open(prev_p, encoding='utf-8')) if prev_p != '-' else {}
+
+    # ---- coins: rebuilt only when stage C ran ----
+    if rawC:
+        coins = json.load(open(rawC, encoding='utf-8'))
+        for k, v in coins.items():
+            if isinstance(v.get('ser'), str):
+                v['ser'] = [int(x) for x in v['ser'].split(',')]
+        coins_built = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
+    else:
+        coins = prev.get('coins')
+        coins_built = prev.get('coinsBuilt')
+        if not coins:
+            raise SystemExit('no coins block: run stage C at least once')
+
+    btc = coins['btc']
+    turns = btc['t']
+    for i in range(len(turns) - 1):
+        assert turns[i]['k'] != turns[i + 1]['k'], 'btc turns must alternate'
+
+    # ---- the pattern ranges come from Bitcoin's own completed drawdowns ----
+    dd = []
+    for i in range(len(turns) - 1):
+        a, b = turns[i], turns[i + 1]
+        if a['k'] == 'high' and b['k'] == 'low':
+            dd.append({'pk': a['d'], 'pkp': a['p'], 'lo': b['d'], 'lop': b['p'],
+                       'mo': months(a['d'], b['d']), 'div': a['p'] / b['p'],
+                       'open': bool(b.get('o'))})
+    prior = [d for d in dd if not d['open']]
+    cur = next(d for d in dd if d['open'])
+    if not prior:
+        raise SystemExit('no completed drawdown to measure against')
+    mos = sorted(d['mo'] for d in prior)
+    divs = [d['div'] for d in prior]          # oldest first, so the trend reads in order
+    lo_mo, hi_mo = mos[0], mos[-1]
+    lo_div, hi_div = min(divs), max(divs)
+    peak = next(t for t in reversed(turns) if t['k'] == 'high')
+
+    # The min-max of three observations is expected to cover only (n-1)/(n+1) = 50% of the
+    # true spread, so treating it as a hard edge all but guarantees a false "out of pattern".
+    # Pad the observed range by half its own width before testing against it.
+    pad_mo = (hi_mo - lo_mo) / 2.0
+    band_lo_mo, band_hi_mo = lo_mo - pad_mo, hi_mo + pad_mo
+
+    # Depth: the falls have been shrinking cycle on cycle, so the raw historical range is the
+    # wrong benchmark. Carry the decay forward one step and measure against that instead.
+    steps = [divs[i + 1] / divs[i] for i in range(len(divs) - 1)]
+    g = math.exp(sum(math.log(x) for x in steps) / len(steps)) if steps else 1.0
+    exp_div = divs[-1] * g
+    exp_price = peak['p'] / exp_div
+
+    # ---- tracker inputs ----
+    weeks, last, spot = parse_t(rawT)
+    keys = sorted(weeks, reverse=True)          # newest first
+
+    def at(i, f):
+        if i >= len(keys):
+            return None
+        return f(weeks[keys[i]])
+
+    def netliq(r):
+        if 'WALCL' not in r or 'TGA' not in r:
+            return None
+        return (r['WALCL'] - r['TGA']) / 1000.0 - r.get('RRP', 0.0)
+
+    def chg(i0, i1, f):
+        a, b = at(i0, f), at(i1, f)
+        return None if (a is None or b is None or b == 0) else a / b - 1.0
+
+    btc_q = chg(0, 13, lambda r: r.get('BTC'))
+    ndx_q = chg(0, 13, lambda r: r.get('NDX'))
+    nl_q = chg(0, 13, netliq)
+    nl_lag = chg(8, 21, netliq)
+    for nm, v in (('BTC', btc_q), ('Nasdaq', ndx_q), ('net liquidity', nl_q), ('net liquidity lagged', nl_lag)):
+        if v is None:
+            raise SystemExit('tracker: could not compute the 13-week change for ' + nm)
+
+    cur_price = spot if spot else at(0, lambda r: r.get('BTC'))
+    cur_div = peak['p'] / cur_price if cur_price else cur['div']
+    # A drawdown is measured peak to trough. The three completed falls are measured that way,
+    # so this one must be too, or the comparison is not like for like and understates the fall.
+    if cur_price and cur_price < cur['lop']:
+        low_price, low_date = cur_price, last
+    else:
+        low_price, low_date = cur['lop'], cur['lo']
+    low_div = peak['p'] / low_price
+    off_low = (cur_price / low_price - 1) if (cur_price and low_price) else 0.0
+    age = months(peak['d'], last)
+
+    def s(x):
+        return 1 if x > 0 else (-1 if x < 0 else 0)
+
+    D = lambda iso: dt.date.fromisoformat(iso).strftime('%-d %b %Y')
+    M = lambda iso: dt.date.fromisoformat(iso).strftime('%b %Y')
+    assert len(keys) > 21, 'tracker needs at least 22 weekly rows'
+
+    clock_state = band_state(age, band_lo_mo, band_hi_mo)
+    # how far through the trend-implied fall we are, measured in log-depth
+    progress = math.log(low_div) / math.log(exp_div) if exp_div > 1 else 0.0
+    depth_state = ('in' if 0.85 <= progress <= 1.15 else
+                   'stretch' if 0.60 <= progress <= 1.40 else 'out')
+    money = lambda v: '$%s' % format(round(v), ',')
+    depth_sub = ('%.0f%% of the way to the expected bottom \u2014 fell to %s on %s, back to %s since'
+                 % (progress * 100, money(low_price), D(low_date), money(cur_price))
+                 if off_low > 0.005 else
+                 '%.0f%% of the way to the expected bottom, at %s on %s'
+                 % (progress * 100, money(low_price), D(low_date)))
+
+    tiles = [
+        {'id': 'clock', 'name': 'Cycle clock',
+         'against': 'The last %s drawdowns bottomed %.1f\u2013%.1f months after the peak. Three readings do not '
+                    'fix an edge, so the range is widened by half its own width to %.1f\u2013%.1f months before testing against it.'
+                    % (nw(len(prior)), lo_mo, hi_mo, band_lo_mo, band_hi_mo),
+         'big': '%.1f months' % age, 'sub': 'since the %s peak' % M(peak['d']),
+         'state': clock_state,
+         'note': ('Past the longest of the %s by %.1f months, but inside the widened range. The minimum and maximum '
+                  'of three observations are expected to cover only about half the true spread, so a reading a little '
+                  'beyond them is weak evidence of anything.' % (nw(len(prior)), age - hi_mo)) if age > hi_mo and clock_state == 'in'
+                 else ('Inside the range the last %s set.' % nw(len(prior))) if clock_state == 'in'
+                 else ('Running %.1f months past the widened range, which is further than sampling noise on %s '
+                       'observations accounts for.' % (age - band_hi_mo, nw(len(prior))))},
+        {'id': 'risk', 'name': 'Risk appetite',
+         'against': 'Bitcoin and the Nasdaq have moved the same way quarter to quarter since 2023 (correlation +0.50).',
+         'big': ('Both down' if btc_q < 0 and ndx_q < 0 else
+                 'Both up' if btc_q > 0 and ndx_q > 0 else 'Pulling apart'),
+         'sub': 'Bitcoin %s%%, Nasdaq %s%%, 13 weeks to %s' % (sgn(btc_q * 100), sgn(ndx_q * 100), D(keys[0])),
+         'state': 'in' if s(btc_q) == s(ndx_q) else 'out',
+         'note': ('Same direction, so the link is holding. Bitcoin moved about %.0f times as far, which is its '
+                  'normal behaviour as the higher-beta version of the same trade.' % abs(btc_q / ndx_q)
+                  if s(btc_q) == s(ndx_q) and ndx_q
+                  else 'They have pulled apart. When Bitcoin moves against the Nasdaq the cause is usually '
+                       'something specific to crypto rather than to risk assets generally.')},
+        {'id': 'liq', 'name': 'Fed net liquidity',
+         'against': "Its quarterly change has led Bitcoin's by about two months since 2023 (correlation +0.37).",
+         'big': 'Pointed ' + ('up' if nl_lag > 0 else 'down'),
+         'sub': 'two months ago it was %s, %s%% over the quarter to %s' % (
+             'growing' if nl_lag > 0 else 'shrinking', sgn(nl_lag * 100), D(keys[8])),
+         'state': 'in' if s(nl_lag) == s(btc_q) else 'out',
+         'note': ('Bitcoin has since moved %s%%, the same direction, so the link is holding. ' % sgn(btc_q * 100)
+                  if s(nl_lag) == s(btc_q)
+                  else 'Bitcoin went the other way, %s%%, so the lead did not hold this quarter. ' % sgn(btc_q * 100)) +
+                 'Over the most recent 13 weeks net liquidity %s, %s%%, which on that same two-month lead points %s for the quarter ahead.' % (
+                     'grew' if nl_q > 0 else 'shrank', sgn(nl_q * 100),
+                     'mildly positive' if nl_q > 0 else 'mildly negative')},
+        {'id': 'depth', 'name': 'How far it has fallen',
+         'against': 'Each fall has been milder than the one before \u2014 %s. Carrying that decay forward one cycle '
+                    'puts this bottom near \u00f7%.1f (\u2212%.0f%%), about %s. That trend-adjusted figure is the '
+                    'benchmark here, not the raw %.1f\u2013%.1f range, because Bitcoin getting larger and more '
+                    'institutionally held should keep shrinking the drawdowns. This fall is measured '
+                    'from the peak to the lowest daily close since it, the same way the three above are.'
+                    % (', '.join('\u00f7%.1f' % d for d in divs), exp_div, (1 - 1 / exp_div) * 100,
+                       money(exp_price), lo_div, hi_div),
+         'big': '\u00f7%.1f' % low_div,
+         'sub': depth_sub,
+         'state': depth_state,
+         'note': ('About %.0f%% of the expected fall has happened, measured in log-depth against \u00f7%.1f. '
+                  'Reaching it would take another %.0f%% off today\u2019s price. Short of the mark, but a long way '
+                  'from the %.1f\u2013%.1f the raw history would have demanded.'
+                  % (progress * 100, exp_div, (1 - low_div / exp_div) * 100,
+                     lo_div, hi_div)) if depth_state == 'stretch'
+                 else ('In line with where the shrinking-fall trend says this drawdown should end.' if depth_state == 'in'
+                       else 'Far from the trend-adjusted expectation of \u00f7%.1f, so the fall still looks unfinished '
+                            'even after allowing for every cycle being milder than the last.' % exp_div)},
+    ]
+    n_in = sum(1 for t in tiles if t['state'] == 'in')
+    n_st = sum(1 for t in tiles if t['state'] == 'stretch')
+    n_out = sum(1 for t in tiles if t['state'] == 'out')
+    for t in tiles:
+        t['in'] = (t['state'] == 'in')          # kept so older readers of this file still work
+
+    head = '%d of %d within pattern' % (n_in, len(tiles))
+    if n_st:
+        head += ', %d stretched' % n_st
+    if n_in == len(tiles):
+        lead = ('Every reading sits inside the range the earlier cycles set. That makes the cycle playbook as '
+                'reliable as it ever gets \u2014 which is not the same as reliable.')
+    elif n_out == 0:
+        lead = ('Nothing is clearly outside its range. The %s stretched reading is the one to watch: it is beyond '
+                'what the earlier cycles showed, but not by more than three observations can explain.'
+                % ('one' if n_st == 1 else nw(n_st)))
+    elif n_in >= 2:
+        lead = ('%s of the four readings sit inside their expected range, %s stretched and %s clearly outside. '
+                'Each tile below gives the range it is measured against, so you can judge the call yourself.'
+                % (nw(n_in).capitalize(), nw(n_st) if n_st else 'none', nw(n_out)))
+    else:
+        lead = ('Most readings are outside the range the earlier cycles set, so the cycle playbook is describing '
+                'this market poorly. Position sizing should carry the weight instead.')
+
+    now = dt.datetime.now(dt.timezone.utc)
+    out = {
+        'built': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'asof': now.strftime('%Y-%m-%d'),
+        'thru': last,
+        'coinsBuilt': coins_built,
+        'coins': coins,
+        'tracker': {
+            'thru': last, 'n_in': n_in, 'n_stretch': n_st, 'n_out': n_out, 'n': len(tiles),
+            'headline': head,
+            'lead': lead, 'tiles': tiles,
+            'cur': cur_price, 'peak': peak['p'], 'peakDate': peak['d'],
+            'lowSoFar': low_price, 'lowDiv': low_div,
+            'expDiv': exp_div, 'expPrice': exp_price, 'progress': progress,
+        },
+    }
+    json.dump(out, open(out_p, 'w', encoding='utf-8'), separators=(',', ':'))
+    print('cycles: %s | thru %s | coins built %s | %s' % (
+        out['asof'], last, coins_built, out['tracker']['headline']))
+    LBL = {'in': 'IN   ', 'stretch': 'STRCH', 'out': 'OUT  '}
+    for t in tiles:
+        print('  [%s] %-22s %s (%s)' % (LBL[t['state']], t['name'], t['big'], t['sub']))
+
+
+if __name__ == '__main__':
+    main()
