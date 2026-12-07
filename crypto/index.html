@@ -281,6 +281,37 @@ footer{margin-top:34px;padding-top:13px;border-top:1px solid var(--rule);
 .tag.neut{color:var(--hold);border-color:var(--rule)}
 .alerts-foot{padding:11px 14px;font-size:12px;color:var(--ink-3);line-height:1.5;border-top:1px solid var(--rule)}
 .alerts-foot b{color:var(--ink-2);font-weight:600}
+.qw{margin:18px 0 0;border:1px solid var(--rule);background:var(--panel)}
+.qw-note{padding:11px 14px;font-size:13px;color:var(--ink-2);line-height:1.5;
+  border-bottom:1px solid var(--rule-2)}
+.qw-sub{padding:11px 14px 7px;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-3)}
+.qw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));
+  gap:1px;background:var(--panel);border-top:1px solid var(--rule-2);
+  border-bottom:1px solid var(--rule-2)}
+.qw-chain{background:var(--panel);padding:12px 14px 13px;display:flex;flex-direction:column;gap:5px;
+  min-width:0;box-shadow:0 0 0 1px var(--rule-2)}
+.qw-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.qw-top b{font-size:14px;font-weight:800;letter-spacing:.03em}
+.qw-pill{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 6px;border-radius:2px;border:1px solid currentColor;white-space:nowrap}
+.qw-pill.ok{color:var(--bull)} .qw-pill.warn{color:var(--hold)} .qw-pill.none{color:var(--ink-3)}
+.qw-tgt{font-size:12.5px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.qw-chain p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.qw-wal{padding:4px 14px 15px;display:grid;grid-template-columns:minmax(140px,200px) 1fr;
+  gap:12px 26px;align-items:start}
+.qw-stat{display:flex;flex-direction:column;gap:3px;min-width:0}
+.qw-prose{display:flex;flex-direction:column;gap:9px;min-width:0}
+.qw-big{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.qw-wsub{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.qw-wal p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5;max-width:none}
+@media (max-width:640px){.qw-wal{grid-template-columns:1fr;gap:8px}}
+.qw-caution{border-left:3px solid var(--hold);padding-left:10px}
+.qw-find{margin:0;padding:0 14px 14px 32px;display:flex;flex-direction:column;gap:7px}
+.qw-find li{font-size:13px;color:var(--ink-2);line-height:1.5}
+.qw-find li b{color:var(--ink);font-weight:700}
+.qw-foot{padding:11px 14px;font-size:12px;color:var(--ink-3);line-height:1.5;
+  border-top:1px solid var(--rule)}
 .quiet{padding:15px 14px;font-size:13.5px;color:var(--ink-2)}
 @media (max-width:620px){
   .al{grid-template-columns:4px 1fr;gap:0 11px}
@@ -538,6 +569,8 @@ ul.rungs-list li.here b{color:var(--ink)}
   </section>
 
   <section class="alerts" id="alerts" aria-label="Material changes since the last session"></section>
+
+  <section class="qw" id="qw" aria-label="Cryptography watch"></section>
 
   <section class="hero">
     <p class="state" id="state">—</p>
@@ -1329,7 +1362,46 @@ function renderFlows(){
   $('flowchart').innerHTML='';$('flowchart').appendChild(svg);show(N-1);
 }
 
-function renderAll(){renderBanner();renderHead();renderUpdated();renderScore();renderHowTo();renderAlerts();renderStrip();renderLedger();drawLog();renderFlows();}
+function renderQuantum(){
+  const Q = D.quantum;
+  if(!Q){ $('qw').hidden = true; return; }
+  $('qw').hidden = false;
+  const PILL = {ok:'ok', warn:'warn', none:'none'};
+  let h = '<div class="alerts-hd"><b>Cryptography watch</b><span>'
+        + (Q.asof ? 'as at ' + Q.asof : '') + (Q.chains ? ' \u00b7 ' + Q.chains.length + ' chains tracked' : '')
+        + '</span></div>';
+  if(Q.note) h += '<div class="qw-note">' + Q.note + '</div>';
+
+  if(Q.chains && Q.chains.length){
+    h += '<div class="qw-sub">Where the five coins stand</div><div class="qw-grid">'
+      + Q.chains.map(c =>
+          '<div class="qw-chain"><div class="qw-top"><b>' + c.k + '</b>'
+          + '<span class="qw-pill ' + (PILL[c.tone]||'none') + '">' + c.status + '</span></div>'
+          + '<div class="qw-tgt">' + (c.target||'No date given') + '</div>'
+          + '<p>' + (c.detail||'') + '</p></div>').join('')
+      + '</div>';
+  }
+  if(Q.wallets){
+    const W = Q.wallets;
+    h += '<div class="qw-sub">Old wallets on the move</div><div class="qw-wal">'
+      + '<div class="qw-stat"><div class="qw-big">' + (W.total||'\u2014') + '</div>'
+      + '<div class="qw-wsub">' + [W.value, W.window].filter(Boolean).join(', ') + '</div></div>'
+      + '<div class="qw-prose">'
+      + (W.detail ? '<p>' + W.detail + '</p>' : '')
+      + (W.caution ? '<p class="qw-caution">' + W.caution + '</p>' : '')
+      + '</div></div>';
+  }
+  if(Q.findings && Q.findings.length){
+    h += '<div class="qw-sub">New findings</div><ul class="qw-find">'
+      + Q.findings.map(f => '<li><b>' + f.d + '</b> \u2014 ' + f.t + '</li>').join('')
+      + '</ul>';
+  }
+  h += '<div class="qw-foot">Tracked, not scored. None of this feeds the composite: it is a watch list, '
+     + 'because the risk here is a step change rather than something that moves a little each day. '
+     + 'A proposal is not an upgrade \u2014 shipping to mainnet and users actually migrating both come later.</div>';
+  $('qw').innerHTML = h;
+}
+function renderAll(){renderBanner();renderHead();renderUpdated();renderScore();renderHowTo();renderAlerts();renderQuantum();renderStrip();renderLedger();drawLog();renderFlows();}
 /* a page left open overnight would otherwise still claim the data is minutes old */
 setInterval(renderUpdated,60000);
 wireLog();renderAll();

@@ -196,6 +196,7 @@ def emit(raw):
      'lead':raw.get('lead',''),
      'bullets':raw.get('bullets',[]),
      'moves':raw.get('moves',[]),
+     'quantum':raw.get('quantum'),
      'built':dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
      'stale':raw.get('stale',False),'staleNote':raw.get('staleNote','')}
     return data
