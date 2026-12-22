@@ -9,6 +9,7 @@
   --rule:#C3CBD3; --rule-2:#D6DCE2;
   --bull:#1D6B4C; --bear:#993030; --hold:#87671C; --absent:#A7B0B9;
   --bull-bg:#CFE0D6; --bear-bg:#E8D2D2; --hold-bg:#E6DCC4;
+  --m1:#2a78d6; --m2:#eb6834; --m3:#1baf7a; --m4:#eda100; --m5:#e87ba4; --m6:#9152d9;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -19,6 +20,7 @@
     --rule:#2E3844; --rule-2:#252E38;
     --bull:#5FBF92; --bear:#E07777; --hold:#D4AC4C; --absent:#5A646E;
     --bull-bg:#1B3A2C; --bear-bg:#3B2222; --hold-bg:#382F19;
+    --m1:#3987e5; --m2:#d95926; --m3:#199e70; --m4:#c98500; --m5:#d55181; --m6:#a46ae8;
   }
 }
 :root[data-theme="dark"]{
@@ -26,6 +28,7 @@
   --rule:#2E3844; --rule-2:#252E38;
   --bull:#5FBF92; --bear:#E07777; --hold:#D4AC4C; --absent:#5A646E;
   --bull-bg:#1B3A2C; --bear-bg:#3B2222; --hold-bg:#382F19;
+  --m1:#3987e5; --m2:#d95926; --m3:#199e70; --m4:#c98500; --m5:#d55181; --m6:#a46ae8;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
@@ -223,6 +226,40 @@ footer{margin-top:34px;padding-top:13px;border-top:1px solid var(--rule);
 @media (max-width:620px){.flip{grid-template-columns:1fr}}
 .srcline{font-size:11.5px;color:var(--ink-3)}
 
+.mv{margin-top:26px}
+.mv-ctl{display:inline-flex;background:var(--panel);border:1px solid var(--rule);padding:2px;gap:2px;margin:0 0 12px}
+.mv-ctl button{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:none;border:0;
+  padding:5px 13px;cursor:pointer;white-space:nowrap}
+.mv-ctl button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.mv-ctl button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.mv-fig{margin:0;background:var(--panel);border:1px solid var(--rule);padding:13px 7px 9px;position:relative}
+.mv-key{display:flex;flex-wrap:wrap;gap:5px 16px;margin:12px 0 0;padding:11px 8px 2px;border-top:1px solid var(--rule-2)}
+.mv-lg{display:flex;align-items:center;gap:7px;font:inherit;font-size:12.5px;color:var(--ink-2);
+  background:none;border:0;padding:3px 5px;cursor:pointer}
+.mv-lg:hover,.mv-lg:focus-visible{outline:none;box-shadow:0 0 0 1px var(--rule)}
+.mv-lg i{width:11px;height:11px;display:block;flex:none}
+.mv-lg b{color:var(--ink);font-weight:700}
+.mv-lg span{font-variant-numeric:tabular-nums}
+.mv-dim{opacity:.13}
+.mvln,.mvlab{transition:opacity .12s}
+.mv-cap{font-size:12px;color:var(--ink-3);margin:9px 0 0;line-height:1.5}
+.mv-tip{position:absolute;z-index:6;pointer-events:none;background:var(--paper);
+  border:1px solid var(--rule);padding:9px 11px;min-width:190px;box-shadow:0 6px 22px -10px rgba(0,0,0,.45)}
+.mv-tip .d{font-size:11.5px;font-weight:700;margin-bottom:6px}
+.mv-tip .r{display:flex;align-items:baseline;gap:8px;font-size:12px;line-height:1.65}
+.mv-tip .r i{width:9px;height:9px;flex:none;display:block;transform:translateY(1px)}
+.mv-tip .r .k{color:var(--ink-3);width:32px;flex:none}
+.mv-tip .r .p{color:var(--ink-3);font-size:11px;width:72px;text-align:right;flex:none}
+.mv-tip .r .c{margin-left:auto;font-weight:700;color:var(--ink)}
+.mv-tbl{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:14px}
+.mv-tbl caption{text-align:left;font-size:11.5px;color:var(--ink-3);padding-bottom:7px}
+.mv-tbl th,.mv-tbl td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--rule-2);font-variant-numeric:tabular-nums}
+.mv-tbl th:first-child,.mv-tbl td:first-child{text-align:left}
+.mv-tbl thead th{font-size:11.5px;font-weight:700;color:var(--ink-3);border-bottom:1px solid var(--rule)}
+.mv-tbl td.n{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.mv-tbl td.n i{width:11px;height:11px;display:block;flex:none}
+@media (max-width:620px){.mv-tip{min-width:0}.mv-tip .r .p{display:none}
+  .mv-tbl{font-size:12px}.mv-tbl th,.mv-tbl td{padding:7px 4px}.mv-tbl td.n{gap:6px}}
 .flow{margin-top:26px}
 .flow-sub{font-size:12.5px;color:var(--ink-2);margin:10px 0 12px;max-width:70ch}
 .flowread{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:1px;
@@ -601,6 +638,27 @@ ul.rungs-list li.here b{color:var(--ink)}
     <div class="ctx-row" id="tvlrow"></div>
     <p class="ctx-note">Daily TVL and BTC returns correlate at only <b>0.18</b>, because the pegged-stablecoin share of deposits has no price component at all. Useful as corroboration that on-chain activity has not rolled over, not as a regime input.</p>
   </div>
+
+  <section class="mv" id="mv" hidden>
+    <h2>Relative movement, daily</h2>
+    <p class="flow-sub">Six coins on one scale, each <b>rebased to 100</b> on its own price at the start of the window, so a $90,000 coin and a $0.40 coin can be read against each other. The line is percentage movement, not price. This panel always shows the latest closes, so it does not follow the date rewind above.</p>
+    <div class="mv-ctl" role="group" aria-label="Window length">
+      <button type="button" data-w="60" aria-pressed="true">60 days</button>
+      <button type="button" data-w="30" aria-pressed="false">30 days</button>
+      <button type="button" data-w="7" aria-pressed="false">7 days</button>
+    </div>
+    <figure class="mv-fig">
+      <svg id="mv-svg" viewBox="0 0 920 420" role="img" aria-label="Daily price movement for six coins, each rebased to 100 at the start of the window"></svg>
+      <div class="mv-tip" id="mv-tip" hidden></div>
+      <div class="mv-key" id="mv-key"></div>
+    </figure>
+    <p class="mv-cap" id="mv-cap"></p>
+    <table class="mv-tbl" id="mv-tbl">
+      <caption>The same numbers as the chart. Rebasing moves only the starting point, never the prices.</caption>
+      <thead><tr><th scope="col">Coin</th><th scope="col">Start</th><th scope="col">Latest</th><th scope="col">Change</th><th scope="col">Index</th></tr></thead>
+      <tbody id="mv-tb"></tbody>
+    </table>
+  </section>
 
   <section class="flow">
     <h2>ETF flows, daily</h2>
@@ -1401,7 +1459,141 @@ function renderQuantum(){
      + 'A proposal is not an upgrade \u2014 shipping to mainnet and users actually migrating both come later.</div>';
   $('qw').innerHTML = h;
 }
-function renderAll(){renderBanner();renderHead();renderUpdated();renderScore();renderHowTo();renderAlerts();renderQuantum();renderStrip();renderLedger();drawLog();renderFlows();}
+/* ---- Relative movement, daily -------------------------------------------
+   Six coins rebased to 100 at the start of the window so percentage movement
+   is comparable across very different prices. Reads D.daily; hides itself if
+   that block is absent, so an older data.json degrades quietly. */
+const MVMINUS = String.fromCharCode(8722);
+const MV = {order:['BTC','ETH','XRP','SOL','SUI','ADA'],
+  name:{BTC:'Bitcoin',ETH:'Ether',XRP:'XRP',SOL:'Solana',SUI:'Sui',ADA:'Cardano'},
+  v:{BTC:'--m1',ETH:'--m2',XRP:'--m3',SOL:'--m4',SUI:'--m5',ADA:'--m6'},
+  dp:{BTC:0,ETH:0,XRP:4,SOL:2,SUI:4,ADA:4}};
+let MVWIN = 60, MVLOCK = null, MVGEO = null, MVIX = {}, MVN = 0, MVFROM = 0;
+const MVSVG = 'http://www.w3.org/2000/svg';
+function mvmk(p,t,a,txt){ const e=document.createElementNS(MVSVG,t);
+  for(const k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; p.appendChild(e); return e; }
+const mvFull = iso => (+iso.slice(8,10)) + ' ' + MON[+iso.slice(5,7)-1] + ' ' + iso.slice(0,4);
+const mvMoney = (c,v) => '$' + v.toLocaleString('en-US',{minimumFractionDigits:MV.dp[c],maximumFractionDigits:MV.dp[c]});
+const mvPc = v => (v>=0?'+':MVMINUS) + Math.abs(v).toFixed(1) + '%';
+function mvDate(i){
+  const t = Date.parse(D.daily.from+'T00:00:00Z') + i*864e5;
+  return new Date(t).toISOString().slice(0,10);
+}
+function mvIsolate(c){
+  const t = c || MVLOCK;
+  document.querySelectorAll('#mv-svg .mvln, #mv-svg .mvlab').forEach(el =>
+    el.classList.toggle('mv-dim', !!t && el.dataset.c !== t));
+}
+function drawMove(){
+  const DM = D.daily;
+  if(!DM || !DM.series){ $('mv').hidden = true; return; }
+  $('mv').hidden = false;
+  const total = DM.n;
+  MVFROM = Math.max(0, total - (MVWIN + 1));
+  MVN = total - MVFROM;
+  MVIX = {};
+  for(const c of MV.order){
+    const a = DM.series[c].slice(MVFROM), b = a[0];
+    MVIX[c] = a.map(v => v / b * 100);
+  }
+  const first = mvDate(MVFROM), last = mvDate(total-1);
+  $('mv-cap').textContent = 'Hover the key to pull a line out, click to keep it. ' + DM.src + ', '
+    + mvFull(first) + ' to ' + mvFull(last) + '. An index of 100 is the price on the first day of the window: 80 means down 20% from that day, 120 means up 20%.';
+
+  const W=920,H=420,L=46,R=58,T=16,B=30, iw=W-L-R, ih=H-T-B;
+  let lo=Infinity, hi=-Infinity;
+  for(const c of MV.order) for(const v of MVIX[c]){ if(v<lo)lo=v; if(v>hi)hi=v; }
+  lo=Math.min(lo,100); hi=Math.max(hi,100);
+  const pad=Math.max(2,(hi-lo)*0.10);
+  lo=Math.floor((lo-pad)/5)*5; hi=Math.ceil((hi+pad)/5)*5;
+  const X = i => L + (MVN<2?0:i/(MVN-1)*iw);
+  const Y = v => T + (hi-v)/(hi-lo)*ih;
+  MVGEO={X,Y,L,T,iw,ih,W};
+
+  let step=5; while((hi-lo)/step>7) step+=5;
+  const sv=$('mv-svg'); sv.innerHTML='';
+  for(let v=Math.ceil(lo/step)*step; v<=hi; v+=step){
+    const y=Y(v);
+    mvmk(sv,'line',{x1:L,y1:y,x2:L+iw,y2:y,stroke:v===100?'var(--ink-3)':'var(--rule)','stroke-width':1,
+      'stroke-dasharray':v===100?'4 3':''});
+    mvmk(sv,'text',{x:L-8,y:y+4,'text-anchor':'end','font-size':11,fill:'var(--ink-3)'}, v);
+  }
+  const want=6, gap=Math.max(1,Math.round((MVN-1)/(want-1)));
+  for(let i=0;i<MVN;i+=gap)
+    { const dd = mvDate(MVFROM+i);
+      mvmk(sv,'text',{x:X(i),y:T+ih+18,'text-anchor':i===0?'start':'middle','font-size':10.5,fill:'var(--ink-3)'},
+        (+dd.slice(8,10)) + ' ' + MON[+dd.slice(5,7)-1]); }
+  mvmk(sv,'line',{x1:L,y1:T+ih,x2:L+iw,y2:T+ih,stroke:'var(--rule)','stroke-width':1});
+
+  for(const c of MV.order){
+    const d = MVIX[c].map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+    const e = mvmk(sv,'path',{class:'mvln',d:d,fill:'none',stroke:'var('+MV.v[c]+')','stroke-width':2,
+      'stroke-linejoin':'round','stroke-linecap':'round'});
+    e.dataset.c=c;
+  }
+  const ends = MV.order.map(c=>({c,y:Y(MVIX[c][MVN-1])})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<14) ends[i].y=ends[i-1].y+14;
+  const over = ends[ends.length-1].y-(T+ih); if(over>0) for(const e of ends) e.y-=over;
+  for(const e of ends){
+    const el = mvmk(sv,'text',{class:'mvlab',x:L+iw+7,y:e.y,'dominant-baseline':'middle','font-size':11.5,
+      'font-weight':700,fill:'var('+MV.v[e.c]+')','paint-order':'stroke fill',stroke:'var(--panel)','stroke-width':3}, e.c);
+    el.dataset.c=e.c;
+  }
+  mvmk(sv,'g',{id:'mv-hov'});
+  mvmk(sv,'rect',{id:'mv-hit',x:L,y:T,width:iw,height:ih,fill:'transparent',style:'cursor:crosshair'});
+
+  $('mv-key').innerHTML = MV.order.map(c =>
+    '<button type="button" class="mv-lg" data-c="'+c+'"><i style="background:var('+MV.v[c]+')"></i><b>'
+    + c + '</b> <span>' + mvPc(MVIX[c][MVN-1]-100) + '</span></button>').join('');
+  $('mv-key').querySelectorAll('.mv-lg').forEach(el=>{
+    const on=()=>mvIsolate(el.dataset.c), off=()=>mvIsolate(null);
+    el.addEventListener('pointerenter',on); el.addEventListener('focus',on);
+    el.addEventListener('pointerleave',off); el.addEventListener('blur',off);
+    el.addEventListener('click',()=>{ MVLOCK = (MVLOCK===el.dataset.c?null:el.dataset.c); mvIsolate(MVLOCK); });
+  });
+  $('mv-tb').innerHTML = MV.order.map(c=>{
+    const a=DM.series[c][MVFROM], b=DM.series[c][total-1];
+    return '<tr><td class="n"><i style="background:var('+MV.v[c]+')"></i>'+MV.name[c]
+      + ' <span style="color:var(--ink-3);font-weight:500">'+c+'</span></td><td>'+mvMoney(c,a)+'</td><td>'
+      + mvMoney(c,b)+'</td><td>'+mvPc((b/a-1)*100)+'</td><td>'+MVIX[c][MVN-1].toFixed(1)+'</td></tr>';
+  }).join('');
+  mvWire(); mvIsolate(null);
+}
+function mvWire(){
+  const sv=$('mv-svg'), hit=sv.querySelector('#mv-hit'), hov=sv.querySelector('#mv-hov'), tip=$('mv-tip');
+  const {X,Y,L,T,iw,ih,W}=MVGEO;
+  const at = cx => { const r=sv.getBoundingClientRect();
+    const sx=(cx-r.left)/r.width*W;
+    return Math.max(0,Math.min(MVN-1, Math.round((sx-L)/(iw||1)*(MVN-1)))); };
+  function show(i){
+    const x=X(i); hov.innerHTML='';
+    mvmk(hov,'line',{x1:x,y1:T,x2:x,y2:T+ih,stroke:'var(--ink-3)','stroke-width':1,'stroke-dasharray':'3 3'});
+    for(const c of MV.order) mvmk(hov,'circle',{cx:x,cy:Y(MVIX[c][i]),r:4.5,fill:'var('+MV.v[c]+')',stroke:'var(--panel)','stroke-width':2});
+    const rows = MV.order.map(c=>({c,ix:MVIX[c][i],px:D.daily.series[c][MVFROM+i]})).sort((a,b)=>b.ix-a.ix);
+    tip.innerHTML = '<div class="d">'+mvFull(mvDate(MVFROM+i))+'</div>' + rows.map(r=>
+      '<div class="r"><i style="background:var('+MV.v[r.c]+')"></i><span class="k">'+r.c+'</span>'
+      + '<span class="p">'+mvMoney(r.c,r.px)+'</span><span class="c">'+mvPc(r.ix-100)+'</span></div>').join('');
+    tip.hidden=false;
+    const card=tip.parentElement.getBoundingClientRect(), r=sv.getBoundingClientRect();
+    const px=r.left-card.left+(x/W)*r.width, tw=tip.offsetWidth;
+    let left=px+16; if(left+tw>card.width-6) left=px-tw-16; if(left<6) left=6;
+    tip.style.left=Math.round(left)+'px';
+    tip.style.top=Math.round(r.top-card.top+T+4)+'px';
+  }
+  const hide=()=>{hov.innerHTML=''; tip.hidden=true;};
+  hit.addEventListener('pointermove',e=>show(at(e.clientX)));
+  hit.addEventListener('pointerdown',e=>show(at(e.clientX)));
+  hit.addEventListener('pointerleave',hide);
+  sv.addEventListener('pointerleave',hide);
+}
+document.querySelectorAll('.mv-ctl button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.mv-ctl button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
+    MVWIN = +b.dataset.w; drawMove();
+  });
+});
+
+function renderAll(){renderBanner();renderHead();renderUpdated();renderScore();renderHowTo();renderAlerts();renderQuantum();renderStrip();renderLedger();drawLog();renderFlows();drawMove();}
 /* a page left open overnight would otherwise still claim the data is minutes old */
 setInterval(renderUpdated,60000);
 wireLog();renderAll();

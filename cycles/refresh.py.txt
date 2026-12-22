@@ -158,7 +158,9 @@ def main():
         low_price, low_date = cur['lop'], cur['lo']
     low_div = peak['p'] / low_price
     off_low = (cur_price / low_price - 1) if (cur_price and low_price) else 0.0
-    age = months(peak['d'], last)
+    # Measure to the trough, not to today. Once a low is in, 'how long did the fall take'
+    # is a settled number; letting it keep counting turns the passage of time into a fault.
+    age = months(peak['d'], low_date)
 
     def s(x):
         return 1 if x > 0 else (-1 if x < 0 else 0)
@@ -182,9 +184,11 @@ def main():
     tiles = [
         {'id': 'clock', 'name': 'Cycle clock',
          'against': 'The last %s drawdowns bottomed %.1f\u2013%.1f months after the peak. Three readings do not '
-                    'fix an edge, so the range is widened by half its own width to %.1f\u2013%.1f months before testing against it.'
+                    'fix an edge, so the range is widened by half its own width to %.1f\u2013%.1f months before testing against it. Measured from the peak to the lowest close since it, the same endpoint the depth tile uses, so it settles once a low is in and moves again only on a new lower low.'
                     % (nw(len(prior)), lo_mo, hi_mo, band_lo_mo, band_hi_mo),
-         'big': '%.1f months' % age, 'sub': 'since the %s peak' % M(peak['d']),
+         'big': '%.1f months' % age,
+         'sub': ('from the %s peak to the low on %s' % (M(peak['d']), D(low_date))) if off_low > 0.005
+                else ('since the %s peak, which is still the lowest close' % M(peak['d'])),
          'state': clock_state,
          'note': ('Past the longest of the %s by %.1f months, but inside the widened range. The minimum and maximum '
                   'of three observations are expected to cover only about half the true spread, so a reading a little '

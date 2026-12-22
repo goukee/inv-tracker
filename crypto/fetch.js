@@ -75,6 +75,26 @@ window.__RUN=async function(){
   hike=per; window.__FEDSLUG=cand.slug;
  },null);
 
+ /* --- six-coin daily closes for the relative-movement panel.
+        Coin Metrics community PriceUSD is CORS-open and serves full history, so the
+        window is REBUILT every run rather than appended to - nothing can drift. A
+        rolling 100 days leaves headroom over the chart's longest (60-day) window. --- */
+ const MVORD=['BTC','ETH','XRP','SOL','SUI','ADA'];
+ let mvTxt='';
+ await safe('daily',async()=>{
+   const u='https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets='
+     +MVORD.join(',').toLowerCase()+'&metrics=PriceUSD&frequency=1d&start_time='
+     +back(new Date().toISOString().slice(0,10),100)+'&page_size=10000';
+   const jj=await j(u);
+   const by={};
+   for(const x of (jj.data||[])){const a=x.asset.toUpperCase();(by[a]=by[a]||{})[x.time.slice(0,10)]=+x.PriceUSD;}
+   const ds=Object.keys(by.BTC||{}).sort().filter(d=>MVORD.every(c=>by[c]&&by[c][d]!=null));
+   if(ds.length<61) throw new Error('only '+ds.length+' complete days; the 60-day window needs 61');
+   window.__MVDAYS=ds.length;
+   mvTxt='\nDAILY|'+ds[0]+'|'+ds[ds.length-1]+'|'+ds.length+'\n'
+     +MVORD.map(c=>c+':'+ds.map(d=>Number(by[c][d].toPrecision(8))).join(',')).join('\n');
+ },null);
+
  /* --- ETF flows: Farside blocks cross-origin fetch, so they are scraped
         from the page itself. Left empty here; the task fills raw.flows. --- */
 
@@ -117,11 +137,12 @@ window.__RUN=async function(){
  const e=v=>v===null||v===undefined?'':String(v);
  const txt='ASOF|'+raw.asof+
    '\nTVL|'+e(raw.tvl.now)+'|'+e(raw.tvl.d30)+'|'+e(raw.tvl.since)+'|'+e(raw.tvl.from)+
-   '\nERRORS|'+errs.join(' ; ')+
+   '\nERRORS|'+errs.join(' ; ')+mvTxt+
    '\nDER\n'+der.map(r=>r.map(e).join(':')).join('\n');
  window.__TXT=txt;
  window.__SUMMARY={asof:raw.asof,sessions:der.length,len:txt.length,
-   chunks:Math.ceil(txt.length/880),errors:errs,fedSlug:window.__FEDSLUG};
+   chunks:Math.ceil(txt.length/880),errors:errs,fedSlug:window.__FEDSLUG,
+   dailyDays:window.__MVDAYS||0};
 };
 setTimeout(function(){window.__RUN().catch(function(x){window.__ERR=String(x)})},0);
 'queued - poll window.__SUMMARY, then pull window.__TXT.slice(a,b) in 880-char chunks';

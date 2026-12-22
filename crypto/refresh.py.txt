@@ -126,6 +126,23 @@ def parse_txt(path):
         elif L.startswith('ERRORS|'):
             e=L[7:].strip()
             raw['errors']=[x.strip() for x in e.split(';') if x.strip()]
+        elif L.startswith('DAILY|'):
+            # Six-coin daily closes for the relative-movement panel. Must be parsed
+            # before DER, which swallows every remaining line.
+            p2=L.split('|')
+            order=['BTC','ETH','XRP','SOL','SUI','ADA']
+            blk={'from':p2[1],'to':p2[2],'n':int(p2[3]),'order':order,'series':{},
+                 'src':'Coin Metrics community PriceUSD, daily close'}
+            k=i+1
+            while k<len(lines):
+                row=lines[k].strip()
+                if ':' not in row or row.split(':',1)[0] not in order: break
+                c,v=row.split(':',1)
+                blk['series'][c]=[float(x) for x in v.split(',')]
+                k+=1
+            if len(blk['series'])==len(order) and all(len(x)==blk['n'] for x in blk['series'].values()):
+                raw['daily']=blk
+            i=k-1
         elif L=='DER':
             for row in lines[i+1:]:
                 row=row.strip()
@@ -197,6 +214,9 @@ def emit(raw):
      'bullets':raw.get('bullets',[]),
      'moves':raw.get('moves',[]),
      'quantum':raw.get('quantum'),
+     # Carried through explicitly: emit() builds data.json from this key list and has no
+     # pass-through, so a block missing from here is silently dropped on the next refresh.
+     'daily':raw.get('daily'),
      'built':dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
      'stale':raw.get('stale',False),'staleNote':raw.get('staleNote','')}
     return data
