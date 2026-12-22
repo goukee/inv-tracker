@@ -27,7 +27,7 @@
  "move": {
   "class": "Quiet",
   "direction": "down",
-  "headline": "A fall of 4.9% while the Nasdaq-100 fell 2.6%, about 1.3x Space Exploration Technologies Corp.'s typical daily move of 3.8%, below the 2x level that triggers a classification",
+  "headline": "A fall of 1.5% while the Nasdaq-100 rose 0.3%, about 0.4x Space Exploration Technologies Corp.'s typical daily move of 3.9%, below the 2x level that triggers a classification",
   "evidence": [
    {
     "d": "4 Dec",
@@ -379,13 +379,13 @@
   }
  ],
  "valuation_plain": [],
- "lead": "Space Exploration Technologies Corp. has <b>no call today (Insufficient data)</b>: only 66% of the score’s weight has live data against the 70% needed, because Iridium, the one peer behind the forward P/E comparison, has been bought by Rocket Lab and stopped trading; the last scored reading was Hold at +39 on the 17 Dec close.",
+ "lead": "Space Exploration Technologies Corp. has <b>no call today (Insufficient data)</b>: only 66% of the score’s weight has live data against the 70% needed, because the peer forward P/E comparison cannot be scored; the last scored reading was Hold at +39 on the 17 Dec close.",
  "bullets": [
-  "<b>Why the call is missing.</b> Rocket Lab completed its purchase of Iridium on 17 Dec, so Iridium no longer has a price history to compare against. The other seven peers either make losses or sit outside the 2x–80x range a forward P/E must be in to count, so the peer-valuation group cannot be scored. This is a gap in the peer list, not a change at SpaceX.",
-  "<b>Demand is strong.</b> Demand scores +100, unchanged. Consensus earnings per share for 2027 is $4.25, up 128.4% from $1.86 ninety days earlier; Starlink revenue grew 66.0%, AI (xAI) 247.0% and launch 29.0% in the June 2026 quarter against the same quarter a year earlier.",
-  "<b>Price trend and liquidity are unchanged.</b> Price trend scores +36 and liquidity +23, the same as on 17 Dec. The share price closed at $154.00, up 1.0% on the day against up 1.5% for the Nasdaq-100, and up 6.4% over 5 trading days against up 5.7% for the index. It is 7.1% above the average of all its closes since listing.",
-  "<b>Valuation is very high where it can still be measured.</b> Company value is 173.9 times the last 12 months’ operating earnings before depreciation (EV/EBITDA), against a 6.6 times median for the peers. The forward P/E comparison is n/a today.",
-  "<b>Quality warning still stands, with 2 red flags.</b> Free cash flow was −$35.0bn over the 9 months to September 2026, and operating profit covered interest only 0.4 times, against the 3 times minimum. Any call would be capped at Hold."
+  "<b>Why the call is missing.</b> Rocket Lab completed its purchase of Iridium on 17 Dec, so Iridium no longer has a price history to compare against (it also failed to load today). The other seven peers either make losses or sit outside the 2x–80x range a forward P/E must be in to count, so the peer-valuation group cannot be scored. This is a gap in the peer list, not a change at SpaceX.",
+  "<b>Demand is strong.</b> Demand scores +100, unchanged. Earnings forecast revisions +127.1% ($4.23 vs $1.86) vs consensus EPS for the year to 2027-12-31, 90 days earlier (bullish); Connectivity (Starlink) revenue growth +66.0% (Jun 2026 quarter) vs same quarter a year earlier (bullish); Google search interest in 'Starlink' +24.4% (4 weeks to 26 Sep 2026 vs same 4 weeks of 2025 (Google Trends, worldwide: avg 67.5 vs 54.3)) vs same 4 weeks a year earlier (bullish); AI (xAI) revenue growth +247.0% (Jun 2026 quarter) vs same quarter a year earlier (bullish).",
+  "<b>Liquidity is positive.</b> Liquidity scores +23, unchanged. Buying vs selling volume 2.64x vs volume on up days ÷ down days, last 20 trading days (bullish); Short interest trend +11.7% (2.3% of float) vs short interest a month earlier (report 2026-11-30) (bearish); Institutional ownership change +1.68 pts of shares vs shares added minus shares cut by institutions last quarter, as % of shares outstanding (bullish); Dollar backdrop (shared macro) +2.35 pts vs the dollar index 20 trading days earlier (bearish).",
+  "<b>Price trend is positive.</b> Price trend scores +36, unchanged. Price vs average since listing (short-history version) +5.5% vs the average of all 133 closes since listing ($143.90) (bullish); 20-day vs since-listing average (short-history version) -2.9% vs the average of all 133 closes since listing ($143.90); 20-day average $139.66 (bearish); Relative strength vs peers, 3 months +8.3 pts vs equal-weighted average of 7 peers over 63 trading days (bullish). Space Exploration Technologies Corp. closed at $151.77, fell 1.5% on the day vs rose 0.3% for the Nasdaq-100; rose 3.3% over 5 trading days vs rose 7.5% for the Nasdaq-100; and fell 1.9% over 3 months.",
+  "<b>Quality warning still stands, with 2 red flags.</b> Free cash flow was −$35.0bn over the 9 months to September 2026, and operating profit covered interest only 0.4 times (operating profit $705m ÷ interest $1,968m over 3 quarters), against the 3 times minimum. Any call would be capped at Hold."
  ],
  "defects": [
   "Coverage is 66% today, below the 70% floor, so there is no call: the forward P/E comparison has no usable peer since Iridium was bought. Once coverage is back, a call needs 7 of 10 trading days to agree. Forecast revisions (DM2): the forecast 90 days earlier is $1.86 a share vs $4.25 today, above the minimum base, though still a small one.",
