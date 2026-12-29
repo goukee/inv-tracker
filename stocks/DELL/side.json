@@ -27,7 +27,7 @@
  "move": {
   "class": "Quiet",
   "direction": "down",
-  "headline": "A rise of 0.4% while the S&P 500 rose 0.7%, about 0.1x Dell Technologies Inc.'s typical daily move of 6.2%, below the 2x level that triggers a classification",
+  "headline": "A fall of 3.3% while the S&P 500 fell 0.2%, about 0.5x Dell Technologies Inc.'s typical daily move of 6.3%, below the 2x level that triggers a classification",
   "evidence": [
    {
     "d": "4 Dec",
@@ -172,7 +172,7 @@
    },
    {
     "d": "Last 3 months",
-    "t": "Shares are down 27.9% over 3 months and stand 7.0% below their 200-day average; the 3-month window includes the 1 Sep results and guidance raise.",
+    "t": "Shares are down 34.1% over 3 months and stand 4.1% below their 200-day average; the 3-month window includes the 1 Sep results and guidance raise.",
     "kind": "fact",
     "src": "Yahoo Finance prices"
    }
@@ -373,16 +373,16 @@
    "note": "Estimated around Tue 24 Nov (not yet announced by Dell). After the US close; next morning in Singapore."
   }
  ],
- "lead": "Dell Technologies Inc. is <b>Buy</b> (confirmed), at <b>+38</b> on a −100 to +100 scale, down from +46 at the 23 Dec close.",
+ "lead": "Dell Technologies Inc. is <b>Buy</b> (confirmed), at <b>+38</b> on a −100 to +100 scale, unchanged from +38 at the 24 Dec close.",
  "bullets": [
-  "<b>Demand is very strong.</b> Demand scores +88, unchanged at 88. Earnings forecast revisions +24.0% ($30.60 vs $24.66) vs consensus EPS for the year to 2028-01-31, 90 days earlier (bullish); Revenue growth trend 103.4% vs 48.9% avg (+54.5 pts) vs average growth of the prior 4 quarters, each vs a year earlier (bullish); Guidance vs expectations guided 81.4% vs 53.4% expected (+28.0 pts) vs analysts' consensus revenue for the October 2026 quarter (Q3 FY27) when guidance was given (1 Sep 2026): $41.43bn, i.e. +53.4% vs the $27.0bn a year earlier (bullish); AI server orders +382.0% (Q1+Q2 FY27 (Feb-Jul 2026): AI orders $85.3bn vs $17.7bn a year earlier (Dell results)) vs the same 2 quarters a year earlier (sum of the last 2 quarters) (bullish); Taiwan AI-server makers' monthly sales +96.8% (Jun-Aug 2026: Quanta + Wistron + Wiwynn sales NT$2,639bn vs NT$1,341bn a year earlier (TWSE MOPS)) vs the same 3 months a year earlier (combined sales of the three, NT$) (bullish).",
-  "<b>Valuation vs peers is strong.</b> Valuation vs peers scores +52, unchanged at 52. Forward P/E vs peers 12.1 vs 10.0 peer median (+21%) vs median of the peer set (next 12 months, same rule) (neutral); Growth-adjusted P/E vs peers 0.6 vs 1.9 peer median (-70%) vs median of the peer set (bullish); P/E vs own 5-year history 15.6 vs 20.9 5-yr median (-26%) vs the stock's own median trailing P/E, last 5 years (weekly) (bullish); EV/EBITDA vs peers 11.1 vs 10.2 peer median (+9%) vs median of the peer set (neutral).",
-  "<b>Liquidity is mixed.</b> Liquidity scores +8, unchanged at 8. Buying vs selling volume 1.68x vs volume on up days ÷ down days, last 20 trading days (bullish); Short interest trend +17.1% (4.2% of float) vs short interest a month earlier (report 2026-11-30) (bearish); Institutional ownership change -0.93 pts of shares vs shares added minus shares cut by institutions last quarter, as % of shares outstanding (neutral); Dollar backdrop (shared macro) +2.39 pts vs the dollar index 20 trading days earlier (bearish).",
-  "<b>Price trend is leaning weak.</b> Price trend scores −28, down from 4. Price vs 200-day average -0.6% vs the stock's own 200-day average (neutral); 50-day vs 200-day average -0.7% vs the stock's own 200-day average (neutral); Relative strength vs peers, 3 months -13.7 pts vs equal-weighted average of 7 peers over 63 trading days (bearish). Dell Technologies Inc. closed at $369.71, rose 2.5% on the day vs rose 0.7% for the S&P 500; rose 5.7% over 5 trading days vs rose 3.3% for the S&P 500; and fell 34.2% over 3 months.",
-  "<b>The Buy call is confirmed.</b> 9 of the last 10 trading days in this zone. Closest to flipping: <b>Institutional ownership change</b> (2 points): now -0.93 pts of shares, scoring neutral. It turns bearish if it crosses -1.00 pts, measured against shares added minus shares cut by institutions last quarter, as % of shares outstanding. <b>Forward P/E vs peers</b> (8 points): now 12.1 vs 10.0 peer median (+21%), scoring neutral. It turns bearish if it crosses +25%, measured against median of the peer set (next 12 months, same rule). <b>Price vs 200-day average</b> (10 points): now -0.6%, scoring neutral. It turns bullish if it crosses 0.00%, measured against the stock's own 200-day average."
+  "<b>Demand is very strong.</b> The demand score is +88, unchanged. Dell guided October-quarter revenue growth of 81.4% vs the 53.4% analysts expected, AI server orders are up 382% over the last two quarters vs a year earlier, and forecast earnings for the year to Jan 2028 are up 24.0% ($30.60 vs $24.66 ninety days earlier). Revenue growth is 103.4% vs a 48.9% average over the prior four quarters.",
+  "<b>Valuation vs peers is fair to cheap.</b> The valuation score is +52, unchanged. Forward P/E is 11.7x vs 9.9x for the peer median (+18%), still scored neutral; growth-adjusted P/E is 0.6 vs 1.9 for peers (−70%) and today's trailing P/E is 15.1x vs 21.0x for Dell's own 5-year median (−28%), both bullish; EV/EBITDA is 10.8x vs 10.2x for peers (+6%).",
+  "<b>Liquidity is mixed.</b> The liquidity score is +8, unchanged. Up-day volume is 1.41x down-day volume over 20 trading days (bullish), but short interest is up 43.9% vs a month earlier (5.2% of float, bearish), institutions cut a net 0.93% of shares last quarter (neutral) and the dollar index is up 2.39 pts vs 20 trading days ago (bearish).",
+  "<b>Price trend is weak.</b> The price-trend score is −28, unchanged. Dell closed at $357.63, down 3.3% on the day vs down 0.2% for the S&P 500; up 1.0% over 5 trading days vs up 1.6% for the S&P 500; and down 34.1% over 3 months vs down 3.5% for the S&P 500. The price is 4.1% below its own 200-day average and trails peers by 12.8 pts over 3 months.",
+  "<b>The Buy call is confirmed.</b> 9 of the last 10 trading days in this zone. Closest to flipping: <b>Institutional ownership change</b> (2 points): now −0.93 pts of shares, scoring neutral; it turns bearish below −1.00 pts. <b>Gross margin trend</b> (3 points): now 20.0% vs 20.8% for the four quarters a year earlier (−0.8 pts), neutral; it turns bearish below −1.00 pts. <b>Forward P/E vs peers</b> (8 points): now 11.7x vs 9.9x peer median (+18%), neutral; it turns bearish above +25%."
  ],
  "defects": [
-  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 45 trading days of scores are recorded so far.",
+  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 46 trading days of scores are recorded so far.",
   "Valuation vs own history (VL3) uses trailing P/E: free forward P/E history is too short.",
   "DM3, DM4a-c and DM5 are typed in from Dell's results and the Taiwan exchange, so they update quarterly (DM5 monthly).",
   "Holder percentages use all ~636m shares (Class A, B and C), not the 315m tradable Class C shares.",
