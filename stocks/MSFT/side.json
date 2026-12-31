@@ -24,7 +24,7 @@
  "move": {
   "class": "Quiet",
   "direction": "down",
-  "headline": "A fall of 0.6% while the S&P 500 fell 0.2%, about 0.3x Microsoft Corporation's typical daily move of 2.1%, below the 2x level that triggers a classification",
+  "headline": "A fall of 0.4% while the S&P 500 fell 0.3%, about 0.2x Microsoft Corporation's typical daily move of 2.1%, below the 2x level that triggers a classification",
   "evidence": [
    {
     "d": "4 Dec",
@@ -339,17 +339,17 @@
   }
  ],
  "valuation_plain": [],
- "lead": "Microsoft Corporation (MSFT) is a <b>Hold</b> (confirmed), at <b>+23</b> on a −100 to +100 scale, unchanged from +23 at the 24 Dec close.",
+ "lead": "Microsoft Corporation (MSFT) is a <b>Hold</b> (confirmed; 10 of the last 10 trading days in the Hold zone), at <b>+23</b> on a −100 to +100 scale, unchanged from +23 at the 28 Dec close.",
  "bullets": [
-  "<b>Demand is mixed (+17, unchanged).</b> Azure grew +43.0% in the Jun-26 quarter vs a 39-40% guide (bullish), and AWS plus Google Cloud together grew +50.6% vs a year earlier (bullish). Revenue growth is 18.8% vs a 17.8% average over the prior 4 quarters (neutral). Microsoft guided 16.4% growth vs 15.5% expected by analysts (neutral). Gross margin is 67.7% vs 68.8% a year earlier (bearish). Analysts' forecast for the year to June 2028 rose +2.9% in 90 days ($24.28 vs $23.59, neutral, just under the +3% bullish line).",
-  "<b>Valuation is mixed (-4, unchanged).</b> Forward P/E is 20.9x vs 19.4x for the peer median (+8%, neutral). Growth-adjusted P/E is 1.5 vs 0.6 for the peer median (+147%, bearish). EV/EBITDA is 17.1x vs 17.2x for the peer median (-1%, neutral). Against its own history, P/E is 24.2 vs a 33.2 five-year median (-27%, bullish).",
-  "<b>Liquidity is neutral (0, unchanged).</b> Volume on up days is 0.99x volume on down days over the last 20 trading days (neutral). Short interest is up +9.6% vs a month earlier (neutral, but the bearish line is +10%). Institutions added a net +1.88 pts of shares last quarter (bullish). The dollar index is +2.39 pts vs 20 trading days ago, which is a headwind (bearish).",
-  "<b>Price trend is strong (+72, unchanged).</b> MSFT closed at $463.73, down 0.6% on the day vs down 0.2% for the S&P 500; up 2.6% over 5 trading days vs up 1.6% for the S&P 500; and down 8.8% over 3 months vs down 3.5% for the S&P 500. It sits 2.9% above its own 200-day average and its 50-day average is 9.6% above its 200-day average (both bullish); it trails its 3 peers by 3.8 pts over 3 months (neutral).",
-  "<b>The Hold call is confirmed.</b> 10 of the last 10 trading days are in the Hold zone. Closest to flipping: <b>Earnings forecast revisions</b> (+2.9%; turns bullish at +3%); <b>Short interest trend</b> (+9.6%; turns bearish at +10%); and <b>Gross margin trend</b> (-1.1 pts, bearish; turns neutral if the drop shrinks inside -1.0 pts)."
+  "<b>Demand is mixed (+17, unchanged).</b> Azure grew +43.0% in the Jun-26 quarter vs a 39-40% guide (bullish), and AWS plus Google Cloud together grew +50.6% vs a year earlier (bullish). Revenue growth is 18.8% vs a 17.8% average over the prior 4 quarters (neutral). Microsoft guided 16.4% growth vs 15.5% expected by analysts (neutral). Gross margin is 67.7% vs 68.8% a year earlier (−1.1 pts, bearish). Analysts' forecast for the year to June 2028 rose +2.5% in 90 days ($24.27 vs $23.68, neutral, under the +3% bullish line).",
+  "<b>Valuation is mixed (−4, unchanged).</b> Forward P/E is 20.8x vs 19.1x for the peer median (+9%, neutral). Growth-adjusted P/E is 1.5 vs 0.6 for the peer median (+145%, bearish). EV/EBITDA is 17.0x vs 17.2x for the peer median (−1%, neutral). Against its own history, P/E is 24.1 vs a 33.1 five-year median (−27%, bullish).",
+  "<b>Liquidity is neutral (0, unchanged).</b> Volume on up days is 1.10x volume on down days over the last 20 trading days (neutral). Short interest is up +9.6% vs a month earlier (1.0% of float, neutral, but the bearish line is +10%). Institutions added a net +1.88 pts of shares last quarter (bullish). The dollar index is up +2.42 pts vs 20 trading days ago, which is a headwind (bearish).",
+  "<b>Price trend is strong (+72, unchanged).</b> MSFT closed at $461.84, down 0.4% on the day vs down 0.3% for the S&P 500; up 0.7% over 5 trading days vs up 0.6% for the S&P 500; and down 9.1% over 3 months vs down 3.6% for the S&P 500. It sits 2.4% above its own 200-day average and its 50-day average is 9.2% above its 200-day average (both bullish); it trails its 3 peers by 2.0 pts over 3 months (neutral).",
+  "<b>The Hold call is confirmed.</b> 10 of the last 10 trading days are in the Hold zone. Closest to flipping: <b>Earnings forecast revisions</b> (+2.5%; turns bullish at +3%); <b>Short interest trend</b> (+9.6%; turns bearish at +10%); and <b>Gross margin trend</b> (−1.1 pts, bearish; turns neutral if the drop shrinks inside −1.0 pts)."
  ],
  "defects": [
   "Revenue mix: the last 363 characters of the SEC segment file were rebuilt after a browser disconnect; an independent check (6 Oct) found them identical, value for value, to an earlier full download.",
-  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 46 trading days of scores are recorded so far.",
+  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 47 trading days of scores are recorded so far.",
   "Earnings-forecast revisions (DM2) use only the year to June 2028, not the next 12 months the plan asks for. On a 12-month blend the revision was about +2.8% on 6 Oct (neutral), which would have put the score in the Hold zone. Engine fix requested from the Framework chat.",
   "The 90-day window for earnings-forecast revisions (DM2) includes 29 Jul, when Microsoft changed its data-centre accounting, so part of the forecast rise may be accounting rather than business.",
   "Peer median is pulled down by one-off 2026 investment gains at Alphabet ($99bn in the June quarter alone) and Amazon. On 2027 forecasts alone Microsoft's premium to the peers is about +11%, not +30%.",

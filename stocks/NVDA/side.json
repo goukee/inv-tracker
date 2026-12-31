@@ -248,10 +248,10 @@
   }
  ],
  "defects": [
-  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 46 trading days of scores are recorded so far.",
+  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 47 trading days of scores are recorded so far.",
   "Valuation vs own history (VL3) uses trailing P/E: free forward P/E history is too short.",
-  "VL3's 5-year P/E median (77.2x) is overstated: the collector derives fourth-quarter EPS as full year minus three quarters, which goes wrong across stock splits (Q4 FY Jan 2022 shows −$1.09 instead of $1.18; Q4 FY Jan 2025 −$4.49 instead of $0.89). The first inflates 2022-23 P/Es, the second drops about a year of lower readings. With corrected EPS the median is about 55-57x and today's 15.2x is about 72-73% below it: still bullish. The median also reflects depressed 2022-23 earnings, so 'cheap vs history' carries little information. Framework fix pending.",
-  "EV/EBITDA uses last-12-month EBITDA (free source); today four of the five peers fall inside the 2x-80x range (Astera Labs' 85.2x is left out) and the peer median is 49.4x, the average of Marvell's 45.5x and Arista's 53.2x.",
+  "VL3's 5-year P/E median (75.8x) is overstated: the collector derives fourth-quarter EPS as full year minus three quarters, which goes wrong across stock splits (Q4 FY Jan 2022 shows −$1.09 instead of $1.18; Q4 FY Jan 2025 −$4.49 instead of $0.89). The first inflates 2022-23 P/Es, the second drops about a year of lower readings. With corrected EPS the median is about 55-57x and today's 15.2x is about 72-73% below it: still bullish. The median also reflects depressed 2022-23 earnings, so 'cheap vs history' carries little information. Framework fix pending.",
+  "EV/EBITDA uses last-12-month EBITDA (free source); today four of the five peers fall inside the 2x-80x range (Astera Labs' 80.5x is left out) and the peer median is 48.8x, the average of Marvell's 44.9x and Arista's 52.7x.",
   "Chain C2 watches Micron's share price as a stand-in for memory prices.",
   "DM4a deliberately measures growth vs the prior quarter, not vs a year earlier (Kenneth, 5 Oct 2026), to catch a slowdown sooner.",
   "Revenue mix: Nvidia reports profit only for its Compute & Networking and Graphics segments, which do not match Data Center and Edge Computing, so both parts show the whole-company margin.",
@@ -321,7 +321,7 @@
  "move": {
   "class": "Quiet",
   "direction": "down",
-  "headline": "A rise of 0.01% while the S&P 500 fell 0.2%, about 0.0x NVIDIA Corporation's typical daily move of 5.6%, below the 2x level that triggers a classification",
+  "headline": "A fall of 1.2% while the S&P 500 fell 0.3%, about 0.2x NVIDIA Corporation's typical daily move of 5.6%, below the 2x level that triggers a classification",
   "evidence": [
    {
     "d": "4 Dec",
@@ -464,13 +464,13 @@
    }
   ]
  },
- "lead": "NVIDIA Corporation is <b>Buy</b> (confirmed; 5 of the last 10 trading days in the Buy zone), at <b>+33</b> on a −100 to +100 scale, unchanged from +33 at the 24 Dec close.",
+ "lead": "NVIDIA Corporation is <b>Buy</b> (confirmed; 6 of the last 10 trading days in the Buy zone), at <b>+33</b> on a −100 to +100 scale, unchanged from +33 at the 28 Dec close.",
  "bullets": [
-  "<b>Demand is very strong.</b> The Demand score is +100, unchanged at +100. Earnings forecasts for the year to Jan 2028 are up 6.1% ($16.64 vs $15.68 ninety days earlier): bullish. Revenue growth is 103.2% vs an 81.7% average over the prior 4 quarters (+21.5 pts): bullish. Guidance was 89.5% growth vs 82.8% expected by analysts (+6.7 pts): bullish. Data Center revenue is +18.3% vs the prior quarter and the AI-cloud, industrial and enterprise line +138.1% vs a year earlier: both bullish. Big-4 cloud capex is +79.0% vs a year earlier: bullish.",
-  "<b>Valuation vs peers is very strong.</b> The valuation score is +100, unchanged at +100. NVIDIA trades at 8.9x expected earnings vs 27.5x for the median of its 5 peers (−68%); its growth-adjusted P/E is 0.2 vs 1.0 for the peers (−84%); and EV/EBITDA is 13.8x vs 49.4x for the peers (−72%). Against its own history, its trailing P/E is 15.2 vs a 5-year median of 77.2 (−80%). All four are bullish.",
-  "<b>Liquidity is mixed.</b> The Liquidity score is −15, unchanged at −15. Buying vs selling volume is 1.20x (volume on up days ÷ down days, last 20 trading days), neutral, and it turns bullish above 1.30x. Short interest is up 20.6% over a month, 1.6% of float (report of 15 Dec): neutral. Institutions added +0.99 pts of shares last quarter: neutral, just short of the +1.00 line for bullish. The dollar index is up +2.39 pts vs 20 trading days earlier: bearish.",
-  "<b>Price trend is very weak.</b> The price-trend score is −100, unchanged at −100. The share price is 28.3% below its own 200-day average (bearish) and the 50-day average is 16.3% below the 200-day (bearish). Over 3 months NVIDIA trails its 5 peers by 24.7 pts (bearish). NVIDIA closed at $141.85, up 0.01% on the day vs down 0.2% for the S&P 500; up 0.45% over 5 trading days vs up 1.6% for the S&P 500; and down 37.9% over 3 months.",
-  "<b>The Buy call is confirmed.</b> 5 of the last 10 trading days are in the Buy zone (4 of 10 at the 24 Dec close); the composite is +33 both days. Closest to flipping: <b>Institutional ownership change</b> (2 points): now +0.99 pts of shares, scoring neutral; it turns bullish if it crosses +1.00 pts. <b>Buying vs selling volume</b> (6 points): now 1.20x, scoring neutral; it turns bullish if it crosses +1.30x. <b>Earnings forecast revisions</b> (8 points): now +6.1% ($16.64 vs $15.68), scoring bullish; it turns neutral if it crosses +3%."
+  "<b>Demand is very strong.</b> The Demand score is +100, unchanged. Earnings forecasts for the year to Jan 2028 are up 6.1% ($16.64 vs $15.68 ninety days earlier): bullish. Revenue growth is 103.2% vs an 81.7% average over the prior 4 quarters (+21.5 pts): bullish. Guidance was 89.5% growth vs 82.8% expected by analysts (+6.7 pts): bullish. Data Center revenue is +18.3% vs the prior quarter and the AI-cloud, industrial and enterprise line +138.1% vs a year earlier: both bullish. Big-4 cloud capex is +79.0% vs a year earlier: bullish.",
+  "<b>Valuation vs peers is very strong.</b> The valuation score is +100, unchanged. NVIDIA trades at 8.8x expected earnings vs 27.1x for the median of its peers (−68%); its growth-adjusted P/E is 0.2 vs 1.0 for the peers (−84%); and EV/EBITDA is 13.7x vs 48.8x for the peers (−72%). Against its own history, its trailing P/E is 15.0 vs a 5-year median of 75.8 (−80%). All four are bullish.",
+  "<b>Liquidity is mixed.</b> The Liquidity score is −15, unchanged. Buying vs selling volume is 1.02x (volume on up days ÷ down days, last 20 trading days), neutral. Short interest is up 20.6% over a month, 1.6% of float (report of 15 Dec): neutral, because under 2% of shares are sold short. Institutions added +0.99 pts of shares last quarter: neutral, just short of the +1.00 line for bullish. The dollar index is up +2.42 pts vs 20 trading days earlier: bearish.",
+  "<b>Price trend is very weak.</b> The price-trend score is −100, unchanged. The share price is 29.1% below its own 200-day average (bearish) and the 50-day average is 16.9% below the 200-day (bearish). Over 3 months NVIDIA trails its 5 peers by 22.5 pts (bearish). NVIDIA closed at $140.11, down 1.2% on the day vs down 0.3% for the S&P 500; down 0.9% over 5 trading days vs up 0.6% for the S&P 500; and down 38.2% over 3 months vs down 3.6% for the S&P 500.",
+  "<b>The Buy call is confirmed.</b> 6 of the last 10 trading days are in the Buy zone (5 of 10 at the 28 Dec close); the composite is +33 both days. Closest to flipping: <b>Institutional ownership change</b> (2 points): now +0.99 pts of shares, scoring neutral; it turns bullish if it crosses +1.00 pts. <b>Buying vs selling volume</b> (6 points): now 1.02x, scoring neutral; it turns bearish if it crosses 0.77x. <b>Earnings forecast revisions</b> (8 points): now +6.1% ($16.64 vs $15.68), scoring bullish; it turns neutral if it crosses +3%."
  ],
  "falsification": {
   "adopted": "Kenneth, 6 Oct 2026",

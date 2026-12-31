@@ -26,8 +26,8 @@
  },
  "move": {
   "class": "Quiet",
-  "direction": "down",
-  "headline": "A fall of 1.5% while the Nasdaq-100 rose 0.3%, about 0.4x Space Exploration Technologies Corp.'s typical daily move of 3.9%, below the 2x level that triggers a classification",
+  "direction": "up",
+  "headline": "A rise of 0.0% while the Nasdaq-100 fell 0.6%, about 0.0x Space Exploration Technologies Corp.'s typical daily move of 3.7%, below the 2x level that triggers a classification",
   "evidence": [
    {
     "d": "4 Dec",
@@ -188,8 +188,8 @@
     "take": [
      "<b>Revenue beat everywhere.</b> Connectivity +66% (12.0m Starlink subscribers, double a year earlier), AI +247%, Space +29%, each vs the same quarter a year earlier.",
      "<b>AI turned EBITDA-positive</b> (operating profit before depreciation) on new AI computing agreements: $1.1bn adjusted EBITDA; computing agreements brought in $1.6bn of revenue.",
-     "<b>Spending is the problem.</b> Capex $18.4bn in the quarter ($15.8bn of it for AI), 2.35x revenue; free cash flow −$25.0bn in the 6 months to Jun 2026.",
-     "<b>Large cash cushion, but it is being spent fast:</b> $93.5bn cash plus $6.5bn marketable securities at 30 Jun ($100.0bn), against $39.4bn of debt, after a $25bn bond that partly repaid a $20bn bridge loan; backlog $47.5bn. At the H1 pace (−$12.5bn a quarter) that cash lasts about 8 quarters; at capex near $18bn a quarter, closer to 6 (rough estimate, before any new borrowing or share sales).",
+     "<b>Spending is the problem.</b> Capex $18.4bn in the quarter ($15.8bn of it for AI), 2.35x revenue; free cash flow \u2212$25.0bn in the 6 months to Jun 2026.",
+     "<b>Large cash cushion, but it is being spent fast:</b> $93.5bn cash plus $6.5bn marketable securities at 30 Jun ($100.0bn), against $39.4bn of debt, after a $25bn bond that partly repaid a $20bn bridge loan; backlog $47.5bn. At the H1 pace (\u2212$12.5bn a quarter) that cash lasts about 8 quarters; at capex near $18bn a quarter, closer to 6 (rough estimate, before any new borrowing or share sales).",
      "<b>Space still loss-making</b> (operating loss $542m) while Starship is developed.",
      "<b>New front:</b> plans a mobile network on EchoStar spectrum, competing with phone carriers."
     ],
@@ -297,7 +297,7 @@
    "status": "Quiet",
    "evidence": [
     "Micron shares $1,088 on 7 Oct vs $1,028 20 trading days earlier, +5.9% (trigger: up 10%, not reached) (Yahoo).",
-    "Q2 capex $18.4bn, $15.8bn of it for AI; shares −13.6% on 5 Aug when it was reported (CNBC).",
+    "Q2 capex $18.4bn, $15.8bn of it for AI; shares \u221213.6% on 5 Aug when it was reported (CNBC).",
     "Terafab chip plant with Tesla, $16.8bn first phase (Electrek, 6 Aug). A deal with a related Musk company."
    ]
   },
@@ -317,7 +317,7 @@
    },
    "status": "Active",
    "evidence": [
-    "Defence ETF (ITA) $203.60 on 7 Oct vs $219.45 20 trading days earlier, −7.2% (trigger: down 5%): the watch number has fired, but nothing has yet shown up in SpaceX's own figures.",
+    "Defence ETF (ITA) $203.60 on 7 Oct vs $219.45 20 trading days earlier, \u22127.2% (trigger: down 5%): the watch number has fired, but nothing has yet shown up in SpaceX's own figures.",
     "FY2027 request includes $17.9bn for Golden Dome, $17.1bn of it through a planned reconciliation package rather than normal appropriations (Aerospace America). Starshield holds $6bn+ of Space Force contracts (24/7 Wall St, 23 Sep)."
    ]
   }
@@ -379,24 +379,24 @@
   }
  ],
  "valuation_plain": [],
- "lead": "Space Exploration Technologies Corp. still has <b>no call</b> today (only 66% of indicator weight has live data; a call needs 70%), so there is no composite score on the −100 to +100 scale (it was +47 at the 23 Dec close, the last day it could be scored).",
+ "lead": "Space Exploration Technologies Corp. still has <b>no call</b> today (only 66% of indicator weight has live data; a call needs 70%), so there is no composite score on the \u2212100 to +100 scale (it was +47 at the 23 Dec close, the last day it could be scored).",
  "bullets": [
-  "<b>Demand is very strong.</b> Demand scores +100, unchanged from +100. Analysts' full-year EPS forecast is +114.0% ($3.98 vs $1.86 90 days ago); in the June 2026 quarter Connectivity (Starlink) revenue grew +66.0%, AI (xAI) +247.0% and Space (launch) +29.0% vs a year earlier; Google search interest in 'Starlink' is +24.4% vs the same 4 weeks a year earlier. All bullish.",
-  "<b>Valuation vs peers is not scored.</b> There is no valuation score today: the forward P/E comparison has no usable peer left, because Iridium (the only one inside the 2x-80x range) was bought by Rocket Lab on 17 Dec. The one measure still working, EV/EBITDA, is 174.4x vs 6.7x for the peer median (+2507%), which is bearish.",
-  "<b>Liquidity is leaning positive.</b> Liquidity scores +23, unchanged from +23. Buying vs selling volume is 2.27x (volume on up days ÷ down days over the last 20 trading days, bullish) and institutions added a net +1.68 pts of shares last quarter (bullish). Short interest is +22.8% vs the report a month earlier, now 2.5% of float (report dated 15 Dec, bearish), and the dollar index is +2.39 pts vs 20 trading days ago (bearish).",
-  "<b>Price trend is very strong.</b> Price trend scores +100, up from +68. The 20-day average ($144.39) moved just above the average of all 137 closes since listing ($144.18, +0.1%), flipping that indicator from neutral to bullish; the price is also +7.1% above the since-listing average. SpaceX closed at $154.47, down 0.4% on the day vs −0.3% for the Nasdaq-100; up 0.3% over 5 trading days vs +0.4% for the Nasdaq-100; and up 6.2% over 3 months, +17.5 pts ahead of the 7-peer average (bullish).",
-  "<b>No call today.</b> Coverage is 66% and a call needs 70%, so there is no call. Closest to changing: the <b>20-day vs since-listing average</b> is only +0.1% and turns neutral if it crosses 0.00%; <b>Short interest trend</b> is +22.8% and turns neutral if it falls below +10%; <b>Institutional ownership change</b> is +1.68 pts and turns neutral if it falls below +1.00 pts."
+  "<b>Demand is very strong.</b> Demand scores +100, unchanged from +100. Analysts' full-year EPS forecast is +112.2% ($3.95 vs $1.86 90 days ago); in the June 2026 quarter Connectivity (Starlink) revenue grew +66.0%, AI (xAI) +247.0% and Space (launch) +29.0% vs a year earlier; Google search interest in 'Starlink' is +24.4% vs the same 4 weeks a year earlier. All bullish.",
+  "<b>Valuation vs peers is not scored.</b> There is no valuation score today: the forward P/E comparison has no usable peer left, because Iridium (the only one inside the 2x-80x range) was bought by Rocket Lab on 17 Dec. The one measure still working, EV/EBITDA, is 174.5x vs 6.8x for the peer median (+2483%), which is bearish.",
+  "<b>Liquidity is leaning positive.</b> Liquidity scores +23, unchanged from +23. Buying vs selling volume is 2.24x (volume on up days \u00f7 down days over the last 20 trading days, bullish) and institutions added a net +1.68 pts of shares last quarter (bullish). Short interest is +22.8% vs the report a month earlier, now 2.5% of float (report dated 15 Dec, bearish), and the dollar index is +2.42 pts vs 20 trading days ago (bearish).",
+  "<b>Price trend is very strong.</b> Price trend scores +100, unchanged from +100. The 20-day average ($145.22) is +0.7% above the average of all 138 closes since listing ($144.26), up from +0.1% yesterday (bullish), and the price is +7.1% above the since-listing average. SpaceX closed at $154.50, up 0.0% on the day vs \u22120.6% for the Nasdaq-100; up 1.8% over 5 trading days vs \u22120.5% for the Nasdaq-100; and up 3.5% over 3 months vs \u22128.5% for the Nasdaq-100, +13.8 pts ahead of the peer average (down from +17.5 pts; bullish).",
+  "<b>No call today.</b> Coverage is 66% and a call needs 70%, so there is no call. Closest to changing: the <b>20-day vs since-listing average</b> is +0.7% and turns neutral if it crosses 0.00%; <b>Short interest trend</b> is +22.8% and turns neutral if it falls below +10%; <b>Institutional ownership change</b> is +1.68 pts and turns neutral if it falls below +1.00 pts."
  ],
  "defects": [
-  "Coverage is 66% today, below the 70% floor, so there is no call: the forward P/E comparison has no usable peer since Iridium was bought. Once coverage is back, a call needs 7 of 10 trading days to agree. Forecast revisions (DM2): the forecast 90 days earlier is $1.86 a share vs $3.98 today, above the minimum base, though still a small one.",
-  "Quality override O3: 2 red flags (free cash flow −$35.0bn in the 9 months to Sep 2026; operating profit covers interest only 0.4x), so any call is capped at Hold.",
+  "Coverage is 66% today, below the 70% floor, so there is no call: the forward P/E comparison has no usable peer since Iridium was bought. Once coverage is back, a call needs 7 of 10 trading days to agree. Forecast revisions (DM2): the forecast 90 days earlier is $1.86 a share vs $3.95 today, above the minimum base, though still a small one.",
+  "Quality override O3: 2 red flags (free cash flow \u2212$35.0bn in the 9 months to Sep 2026; operating profit covers interest only 0.4x), so any call is capped at Hold.",
   "VL3 (P/E vs own history) removed: no earnings history yet. To be reinstated when history allows.",
   "Revenue and margin trends (DM1, DM6) blank: too few quarters filed with the SEC.",
   "No company guidance, so DM3 is blank.",
-  "Forward P/E vs peers rested on one peer (Iridium), which Rocket Lab bought on 17 Dec; with no other peer inside the 2x–80x range the comparison now shows n/a and there is no call until the peer list is updated.",
-  "Price trend +100 comes partly from short-history measures and partly from beating peers: the shares rose 6.2% over 3 months, 17.5 points ahead of the seven-peer average (Iridium has dropped out).",
+  "Forward P/E vs peers rested on one peer (Iridium), which Rocket Lab bought on 17 Dec; with no other peer inside the 2x\u201380x range the comparison now shows n/a and there is no call until the peer list is updated.",
+  "Price trend +100 comes partly from short-history measures and partly from beating peers: the shares rose 3.5% over 3 months, 13.8 points ahead of the seven-peer average (Iridium has dropped out).",
   "Customer concentration and related parties are not scored: one AI customer ('Customer B' in the 10-Q, not named; press reports suggest Anthropic, unconfirmed) was 12.2% of revenue in the 6 months to June, about 19.5% of June-quarter revenue (Unite.AI); another customer was 17.9% across all three segments in the same 6 months. The 10-Q balance sheet shows about $13.3bn of related-party debt at 30 Jun (details in its Note 17, not reviewed here), and Terafab is a joint project with Tesla.",
-  "No cash runway line from the company: cash and securities of $89.9bn vs free cash flow of −$35.0bn in 9 months (about 10 quarters at the recent burn of $8.7bn a quarter, before new funding).",
+  "No cash runway line from the company: cash and securities of $89.9bn vs free cash flow of \u2212$35.0bn in 9 months (about 10 quarters at the recent burn of $8.7bn a quarter, before new funding).",
   "Demand inputs (DM4a/b/c, DM5) are entered by hand from results releases and Google Trends. DM5 (search interest) is a noisy attention measure that jumps on news.",
   "Short interest as % of float (LQ2) and trading volume (LQ1) shift mechanically while lock-ups add tradable shares.",
   "Revenue mix uses short-history mode: only the Jun 2026 and Sep 2026 10-Qs are filed, giving six quarters with a gap (Mar, Jun and Sep 2025, then Mar, Jun and Sep 2026)."
@@ -423,8 +423,8 @@
      "+66% vs the same quarter a year earlier; subscribers doubled to 12.0m."
     ],
     "neg": [
-     "Share of sales fell from 64% to 55% (Jun 2025 → Jun 2026 quarter) because AI grew faster.",
-     "Revenue per subscriber is lower than a year ago: Connectivity revenue grew 66% while subscribers doubled (roughly −17% per subscriber). Management says average revenue per user held at $66 a month vs the March quarter.",
+     "Share of sales fell from 64% to 55% (Jun 2025 \u2192 Jun 2026 quarter) because AI grew faster.",
+     "Revenue per subscriber is lower than a year ago: Connectivity revenue grew 66% while subscribers doubled (roughly \u221217% per subscriber). Management says average revenue per user held at $66 a month vs the March quarter.",
      "Satellites must be replaced every few years, so capital spending never stops."
     ]
    },
@@ -436,7 +436,7 @@
      "New AI computing agreements made the segment EBITDA-positive in the Jun 2026 quarter ($1.1bn adjusted EBITDA; $1.6bn of computing revenue)."
     ],
     "neg": [
-     "Still loses money: segment operating margin −49% in the Jun 2026 quarter (−207% a year earlier).",
+     "Still loses money: segment operating margin \u221249% in the Jun 2026 quarter (\u2212207% a year earlier).",
      "Takes most of the capital spending: $15.8bn of the $18.4bn capex in the Jun 2026 quarter (86%) was for AI, and management expects a similar level in each of the next two quarters.",
      "Advertising on X is shrinking: $367m vs $426m in the same quarter a year earlier.",
      "Much of the jump came from new computing agreements, and one customer (not named) was 12.2% of company revenue in the 6 months to June; how repeatable these deals are is not yet known."
@@ -450,7 +450,7 @@
      "Owning the launcher lets SpaceX put up its own Starlink satellites at cost, which rivals cannot match."
     ],
     "neg": [
-     "Loss-making while Starship is developed: operating loss $542m in the Jun 2026 quarter (segment margin −56%).",
+     "Loss-making while Starship is developed: operating loss $542m in the Jun 2026 quarter (segment margin \u221256%).",
      "One-off missions, not recurring: revenue swings with launch timing ($619m in the Mar 2026 quarter vs $962m in June).",
      "Smallest part: 12% of sales in the Jun 2026 quarter."
     ]
@@ -460,13 +460,13 @@
    "title": "What the shift means for SpaceX",
    "pos": [
     "Faster growth: revenue +92% vs the same quarter a year earlier (Jun 2026), led by AI (+247%).",
-    "Losses narrowed sharply in the June quarter: all segments together earned −1.8% operating margin vs −23.8% a year earlier, helped by the AI computing deals. But the March quarter was −41.4%, and over the half year losses widened: −16.7% (6 months to Jun 2026) vs −11.6% a year earlier."
+    "Losses narrowed sharply in the June quarter: all segments together earned \u22121.8% operating margin vs \u221223.8% a year earlier, helped by the AI computing deals. But the March quarter was \u221241.4%, and over the half year losses widened: \u221216.7% (6 months to Jun 2026) vs \u221211.6% a year earlier."
    ],
    "neg": [
     "Less recurring: subscription-based Connectivity fell from 64% to 55% of sales while AI, which relies on newer and less proven deals, rose from 18% to 33%.",
-    "Heavy cash burn: the AI build-out needs about $18bn of capital spending a quarter, far above operating cash (free cash flow −$25.0bn in the 6 months to Jun 2026, against $100.0bn of cash and securities).",
+    "Heavy cash burn: the AI build-out needs about $18bn of capital spending a quarter, far above operating cash (free cash flow \u2212$25.0bn in the 6 months to Jun 2026, against $100.0bn of cash and securities).",
     "Only four quarters of segment data are filed (with a gap), so the trend is short.",
-    "The '30.5-point mix drag' line reflects AI's very deep loss a year ago (−207% margin) weighing more now AI is a bigger share; AI's own margin improved to −49%."
+    "The '30.5-point mix drag' line reflects AI's very deep loss a year ago (\u2212207% margin) weighing more now AI is a bigger share; AI's own margin improved to \u221249%."
    ]
   }
  },
