@@ -13,13 +13,13 @@
    "period": "Apr-Jun 2026: CCEP +3.2% (days-adjusted), Coca-Cola HBC +5.8% (underlying), Coca-Cola FEMSA +3.5%"
   }
  },
- "lead": "The Coca-Cola Company is now a <b>Hold</b> (changed from Buy: 7 of the last 10 trading days sit in the Hold zone), at <b>+25</b> on a -100 to +100 scale, unchanged from +25 at the 28 Dec close.",
+ "lead": "The Coca-Cola Company is a <b>Hold</b> (confirmed; 8 of the last 10 trading days in the Hold zone), at <b>+25</b> on a −100 to +100 scale, unchanged from +25 at the 29 Dec close.",
  "bullets": [
   "<b>Demand is leaning positive (+41, unchanged).</b> Organic revenue growth is +6.0% and unit case volume +5.0% in the June 2026 quarter vs a year earlier, and the bottlers' volume is up 4.2% (all bullish). Revenue growth is 7.4% vs a 6.6% average over the prior four quarters, and gross margin is 62.3% vs 61.6% a year earlier (+0.7 pts), both neutral. Analysts' full-year EPS estimate is flat at $3.53 vs $3.53 ninety days earlier.",
-  "<b>Valuation vs peers is leaning weak (-20, unchanged).</b> Forward P/E is 26.9x vs 21.3x for the peer median (+26%) and EV/EBITDA is 24.8x vs 16.1x (+54%), both bearish. Growth-adjusted P/E is 2.6 vs 5.2 for peers (-50%), bullish, and trailing P/E is 27.9x vs 26.4x for Coca-Cola's own 5-year median (+5%), neutral.",
-  "<b>Liquidity is mixed (-15, unchanged).</b> Up-day volume is 1.03x down-day volume over 20 trading days (neutral), short interest is down 7.4% vs a month earlier (1.3% of float, neutral), institutions added a net 0.56% of shares last quarter (neutral), but the dollar index is up 2.42 pts vs 20 trading days ago (bearish).",
-  "<b>Price trend is strong (+72, unchanged).</b> Coca-Cola closed at $94.70, down 0.2% on the day vs down 0.3% for the S&P 500; up 2.1% over 5 trading days vs up 0.6% for the S&P 500; and up 9.7% over 3 months vs down 3.6% for the S&P 500. The price is 10.3% above its own 200-day average, and the 50-day average is 10.8% above the 200-day (both bullish); against peers over 3 months it trails by 1.3 pts (neutral).",
-  "<b>The call has moved from Buy to Hold.</b> 7 of the last 10 trading days are now in the Hold zone, the number needed to change the call. Closest to flipping: <b>Forward P/E vs peers</b> (+26% vs peer median; turns neutral below +25%); <b>Short interest trend</b> (-7.4%, 1.3% of float; turns bullish below -10%); <b>Gross margin trend</b> (+0.7 pts; turns bullish above +1.00 pts)."
+  "<b>Valuation vs peers is leaning weak.</b> Valuation scores −20, unchanged from −20. Coca-Cola's forward P/E is 26.4x vs 20.8x for the peer median (+27%, bearish), its growth-adjusted P/E is 2.6 vs 5.1 (−50%, bullish), and EV/EBITDA is 24.5x vs 15.9x (+53%, bearish). Against its own history the trailing P/E is 27.4x vs a 26.4x five-year median (+4%, neutral).",
+  "<b>Liquidity is mixed.</b> Liquidity scores −15, unchanged from −15. Buying vs selling volume is 0.88x over the last 20 trading days (volume on up days ÷ down days; down from 1.03x at the 29 Dec close; neutral). Short interest is −7.4% vs a month earlier at 1.3% of float (report dated 15 Dec, neutral). Institutions added a net 0.40 pts of shares last quarter (neutral). The US dollar index is up +2.60 pts vs 20 trading days ago (bearish).",
+  "<b>Price trend is strong.</b> Price trend scores +72, unchanged from +72. Coca-Cola closed at $93.24, down 0.9% on the day vs −0.9% for the S&P 500; it is down 0.4% over 5 trading days vs −1.5% for the S&P 500, and up 8.9% over 3 months vs −5.2% for the S&P 500. The price is 8.4% above its 200-day average (bullish) and the 50-day average is 10.6% above the 200-day (bullish). 3-month strength vs the 6 peers is −2.1 pts (neutral).",
+  "<b>The Hold call is confirmed.</b> 8 of the last 10 trading days in this zone. Closest to flipping: <b>Forward P/E vs peers</b> is 26.4 vs 20.8 peer median (+27%) (bearish) and turns neutral if it crosses +25% (vs median of the peer set (next 12 months, same rule)); <b>Short interest trend</b> is −7.4% (1.3% of float) (neutral) and turns bullish if it crosses −10% (vs short interest a month earlier, report of 15 Dec); <b>Gross margin trend</b> is 62.3% vs 61.6% (+0.7 pts) (neutral) and turns bullish if it crosses +1.00 pts (vs gross margin of the 4 quarters a year earlier)."
  ],
  "move": {
   "class": "Quiet",
@@ -343,7 +343,7 @@
   }
  ],
  "defects": [
-  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 47 trading days of scores are recorded so far.",
+  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 48 trading days of scores are recorded so far.",
   "SEC's data service returned no figures for Coca-Cola on 5 Oct 2026 (Apple's worked); the 6 Oct build now has them, so DM1 (revenue trend), DM6 (gross margin trend), VL3 (P/E vs own history), the quality & cash check and the free cash flow history are scored. Coverage is 100% of the weight left after removing DM3.",
   "When SEC works again, stage B must read Coca-Cola's revenue under the tag 'Revenues' (it does not use the default revenue tag).",
   "DM1 compares reported revenue growth, which bottler sales cut: acquisitions and divestitures (including CCBA) take 2-3 points off 2026 reported revenue growth (Coca-Cola guidance). DM4a (organic growth) carries the clean demand read (Kenneth, 5 Oct 2026).",
@@ -357,7 +357,7 @@
   "Short interest (LQ2) is only 1.4% of freely traded shares, below the 2% minimum, so it scores neutral.",
   "EV/EBITDA uses last-12-month EBITDA (free source).",
   "Not scored but material: Coca-Cola's US tax case (transfer pricing; about $20bn exposure, $6bn already deposited) awaits an appeals court ruling after the 25 Jun 2026 hearing; and the Costa coffee sale was shelved in Jan 2026, with a possible write-down.",
-  "Peer set (Kenneth, 5 Oct: brand owners only): Mondelez's 31% gross margin is closer to the bottlers that were excluded than to Coca-Cola's 62%. Without Mondelez, VL1 would read neutral (26.9x vs a 23.4x median, +15%; with Mondelez it is +26%, bearish) and the composite would be about +33 (recomputed 28 Dec), which would put it above the Buy line (+30). This choice moves the score by about 8 points."
+  "Peer set (Kenneth, 5 Oct: brand owners only): Mondelez's 31% gross margin is closer to the bottlers that were excluded than to Coca-Cola's 62%. Without Mondelez, VL1 would read neutral (26.4x vs a 23.0x median, +15%; with Mondelez it is +27%, bearish) and the composite would be about +33 (recomputed 31 Dec), which would put it above the Buy line (+30). This choice moves the score by about 8 points."
  ],
  "sources": [
   "Yahoo Finance (prices, consensus, valuation, short interest, insiders)",

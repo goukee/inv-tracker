@@ -180,9 +180,9 @@
     "date": "Thu 30 Jul 2026, after the US close (Fri 31 Jul, about 5am Singapore)",
     "vs": "Revenue $109.4bn, +16% vs a year earlier, above consensus. EPS $2.02 vs $1.89 expected (+6.9%); $0.11 of it from one-off tariff refunds.",
     "guide": "September quarter: revenue growth 9-11% vs a year earlier (consensus about 12%); gross margin 47-48% (from 50.1%), including about 1 point of one-off tariff refunds.",
-    "reaction": "Shares about \u22127% the next day while the S&P 500 rose.",
+    "reaction": "Shares about −7% the next day while the S&P 500 rose.",
     "take": [
-     "<b>Demand strong except iPad.</b> iPhone +22%, Mac +29%, Services +12% (all June-quarter records); iPad \u22126%.",
+     "<b>Demand strong except iPad.</b> iPhone +22%, Mac +29%, Services +12% (all June-quarter records); iPad −6%.",
      "<b>Memory costs are the problem.</b> Management called it a \"100-year flood\"; memory explains more than all of the expected margin fall. Mac and iPad prices went up.",
      "<b>Supply, not demand, limits sales.</b> Advanced-chip capacity for Apple's processors is significantly constrained.",
      "<b>Currency drag.</b> The stronger dollar takes about 2.5 points off total revenue growth next quarter; Services growth excluding currency effects is expected to be broadly similar to June's.",
@@ -367,16 +367,16 @@
   }
  ],
  "valuation_plain": [],
- "lead": "Apple Inc. is <b>Hold</b> (confirmed), at <b>0</b> on a \u2212100 to +100 scale, up from \u22127 at the 28 Dec close.",
+ "lead": "Apple Inc. is <b>Hold</b> (confirmed; 10 of the last 10 trading days in the Hold zone), at <b>+7</b> on a −100 to +100 scale, up from 0 at the 29 Dec close.",
  "bullets": [
-  "<b>Demand is mixed.</b> Demand scores +9, unchanged from +9. Revenue growth is slowing: 11.7% vs a 14.1% average over the prior 4 quarters (\u22122.4 pts, bearish), and Apple's September-quarter guidance of 10% growth was below the 12% analysts expected (bearish). Offsetting that, Services revenue grew +12.1% and iPhone revenue +21.7% in the June 2026 quarter vs a year earlier (both bullish), while analysts' full-year EPS forecast is \u22122.2% ($10.60 vs $10.83 90 days ago, neutral).",
-  "<b>Valuation vs peers is expensive.</b> Valuation scores \u221276, unchanged from \u221276. Apple's forward P/E is 35.3x vs 19.7x for the peer median (+80%), its growth-adjusted P/E is 3.9x vs 1.9x (+106%), and EV/EBITDA is 29.3x vs 18.4x (+59%), all bearish. Against its own history the trailing P/E is 38.2x vs a 31.7x five-year median (+21%), which is neutral.",
-  "<b>Liquidity is weak.</b> Liquidity scores \u221262, unchanged from \u221262. Buying vs selling volume is still bearish: over the last 20 trading days, volume on up days was 0.75x volume on down days (up from 0.69x yesterday). The US dollar index is up +2.42 pts vs 20 trading days ago (bearish). Short interest is +4.2% vs a month earlier at 1.0% of float, and institutions added a net +0.34 pts of shares last quarter (both neutral).",
-  "<b>Price trend is very strong.</b> Price trend scores +100, up from +72. Apple closed at $343.40, down 0.1% on the day vs \u22120.3% for the S&P 500; it is up 0.4% over 5 trading days vs +0.6% for the S&P 500, and up 4.3% over 3 months vs \u22123.6% for the S&P 500. The price is +9.6% above its 200-day average and the 50-day average is +10.4% above the 200-day (both bullish). 3-month strength vs the 6 peers is +5.9 pts, which turned bullish from neutral (+3.8 pts) yesterday.",
-  "<b>The Hold call is confirmed.</b> 10 of the last 10 trading days in this zone. Closest to flipping: <b>Buying vs selling volume</b> is 0.75x and turns neutral if it crosses 0.77x (up days \u00f7 down days); <b>Relative strength vs peers, 3 months</b> is +5.9 pts and turns neutral if it falls back below +5 pts (vs the 6-peer average); <b>Revenue growth trend</b> is \u22122.4 pts vs the prior 4-quarter average and turns neutral if it crosses \u22122 pts."
+  "<b>Demand is mixed.</b> Demand scores +9, unchanged from +9. Revenue growth is slowing: 11.7% vs a 14.1% average over the prior 4 quarters (−2.4 pts, bearish), and Apple's September-quarter guidance of 10% growth was below the 12% analysts expected (bearish). Offsetting that, Services revenue grew +12.1% and iPhone revenue +21.7% in the June 2026 quarter vs a year earlier (both bullish), while analysts' full-year EPS forecast is −2.2% ($10.60 vs $10.83 90 days ago, neutral).",
+  "<b>Valuation vs peers is expensive.</b> Valuation scores −76, unchanged from −76. Apple's forward P/E is 34.7x vs 19.6x for the peer median (+77%, bearish), its growth-adjusted P/E is 3.8 vs 1.9 (+104%, bearish), and EV/EBITDA is 28.8x vs 18.1x (+59%, bearish). Against its own history the trailing P/E is 37.6x vs a 32.2x five-year median (+17%, neutral).",
+  "<b>Liquidity is mixed.</b> Liquidity scores −15, up from −62. Buying vs selling volume is 0.78x over the last 20 trading days (volume on up days ÷ down days; up from 0.75x at the 29 Dec close; neutral). Short interest is +4.2% vs a month earlier at 1.0% of float (report dated 15 Dec, neutral). Institutions added a net 0.15 pts of shares last quarter (neutral). The US dollar index is up +2.60 pts vs 20 trading days ago (bearish).",
+  "<b>Price trend is very strong.</b> Price trend scores +100, unchanged from +100. Apple closed at $337.33, down 0.8% on the day vs −0.9% for the S&P 500; it is down 1.5% over 5 trading days vs −1.5% for the S&P 500, and up 2.2% over 3 months vs −5.2% for the S&P 500. The price is 7.4% above its 200-day average (bullish) and the 50-day average is 10.0% above the 200-day (bullish). 3-month strength vs the 6 peers is +5.1 pts (bullish).",
+  "<b>The Hold call is confirmed.</b> 10 of the last 10 trading days in this zone. Closest to flipping: <b>Relative strength vs peers, 3 months</b> is +5.1 pts (bullish) and turns neutral if it crosses +5 pts (vs equal-weighted average of 6 peers over 63 trading days); <b>Buying vs selling volume</b> is 0.78x (neutral) and turns bearish if it crosses +0.77x (vs volume on up days ÷ down days, last 20 trading days); <b>Revenue growth trend</b> is 11.7% vs 14.1% avg (−2.4 pts) (bearish) and turns neutral if it crosses −2 pts (vs average growth of the prior 4 quarters, each vs a year earlier)."
  ],
  "defects": [
-  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 51 trading days of scores are recorded so far.",
+  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 52 trading days of scores are recorded so far.",
   "Valuation vs own history (VL3) uses trailing P/E: free forward P/E history is too short.",
   "EV/EBITDA uses last-12-month EBITDA (free source).",
   "Interest-cover check excluded: Apple no longer reports interest expense separately.",
@@ -386,7 +386,7 @@
   "Institutional change (LQ3) counts changes in existing positions only.",
   "DM5 (iPhone shipments, Apr-Jun 2026 vs a year earlier): research firms disagree. IDC +15.3% (55.8m vs 48.4m units; used, as it publishes unit counts and matches Apple's +21.7% iPhone revenue), Omdia's share rise from 16% to 20% in a market down 4% implies about +20%, Counterpoint says +3%. All but Counterpoint score bullish (line: +5%). The page previously showed +13%, which matched no firm.",
   "DM6 (gross margin, last 4 quarters vs the 4 a year earlier) scores bullish, but the June quarter's 50.1% includes about 2 points of one-off tariff refunds (about 0.5 point on the 4-quarter figure), and Apple guides the September quarter down to 47-48%. The margin rise is likely to reverse.",
-  "EV uses cash plus short-term investments only ($56.7bn). Adding Apple's $84.1bn of long-term marketable securities (8-K, 27 Jun 2026) would lower EV/EBITDA from 29.3x to about 28.8x; still expensive vs peers.",
+  "EV uses cash plus short-term investments only ($56.7bn). Adding Apple's $84.1bn of long-term marketable securities (8-K, 27 Jun 2026) would lower EV/EBITDA from 28.8x to about 28.3x; still expensive vs peers.",
   "Short interest (LQ2) is only 1.0% of freely traded shares, so the latest 4.2% rise is a change of about 0.04 percentage point of float: mostly noise, and it scores neutral."
  ],
  "sources": [

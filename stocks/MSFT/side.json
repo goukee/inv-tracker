@@ -339,17 +339,17 @@
   }
  ],
  "valuation_plain": [],
- "lead": "Microsoft Corporation (MSFT) is a <b>Hold</b> (confirmed; 10 of the last 10 trading days in the Hold zone), at <b>+23</b> on a −100 to +100 scale, unchanged from +23 at the 28 Dec close.",
+ "lead": "Microsoft Corporation (MSFT) is <b>Hold</b> (confirmed; 10 of the last 10 trading days in the Hold zone), at <b>+23</b> on a −100 to +100 scale, unchanged from +23 at the 29 Dec close.",
  "bullets": [
   "<b>Demand is mixed (+17, unchanged).</b> Azure grew +43.0% in the Jun-26 quarter vs a 39-40% guide (bullish), and AWS plus Google Cloud together grew +50.6% vs a year earlier (bullish). Revenue growth is 18.8% vs a 17.8% average over the prior 4 quarters (neutral). Microsoft guided 16.4% growth vs 15.5% expected by analysts (neutral). Gross margin is 67.7% vs 68.8% a year earlier (−1.1 pts, bearish). Analysts' forecast for the year to June 2028 rose +2.5% in 90 days ($24.27 vs $23.68, neutral, under the +3% bullish line).",
-  "<b>Valuation is mixed (−4, unchanged).</b> Forward P/E is 20.8x vs 19.1x for the peer median (+9%, neutral). Growth-adjusted P/E is 1.5 vs 0.6 for the peer median (+145%, bearish). EV/EBITDA is 17.0x vs 17.2x for the peer median (−1%, neutral). Against its own history, P/E is 24.1 vs a 33.1 five-year median (−27%, bullish).",
-  "<b>Liquidity is neutral (0, unchanged).</b> Volume on up days is 1.10x volume on down days over the last 20 trading days (neutral). Short interest is up +9.6% vs a month earlier (1.0% of float, neutral, but the bearish line is +10%). Institutions added a net +1.88 pts of shares last quarter (bullish). The dollar index is up +2.42 pts vs 20 trading days ago, which is a headwind (bearish).",
-  "<b>Price trend is strong (+72, unchanged).</b> MSFT closed at $461.84, down 0.4% on the day vs down 0.3% for the S&P 500; up 0.7% over 5 trading days vs up 0.6% for the S&P 500; and down 9.1% over 3 months vs down 3.6% for the S&P 500. It sits 2.4% above its own 200-day average and its 50-day average is 9.2% above its 200-day average (both bullish); it trails its 3 peers by 2.0 pts over 3 months (neutral).",
-  "<b>The Hold call is confirmed.</b> 10 of the last 10 trading days are in the Hold zone. Closest to flipping: <b>Earnings forecast revisions</b> (+2.5%; turns bullish at +3%); <b>Short interest trend</b> (+9.6%; turns bearish at +10%); and <b>Gross margin trend</b> (−1.1 pts, bearish; turns neutral if the drop shrinks inside −1.0 pts)."
+  "<b>Valuation vs peers is mixed.</b> Valuation scores −4, unchanged from −4. MSFT's forward P/E is 20.6x vs 18.9x for the peer median (+9%, neutral), its growth-adjusted P/E is 1.5 vs 0.6 (+147%, bearish), and EV/EBITDA is 16.8x vs 16.9x (about 0%, neutral). Against its own history the trailing P/E is 23.9x vs a 33.1x five-year median (−28%, bullish).",
+  "<b>Liquidity is mixed.</b> Liquidity scores 0, unchanged from 0. Buying vs selling volume is 1.16x over the last 20 trading days (volume on up days ÷ down days; up from 1.10x at the 29 Dec close; neutral). Short interest is +9.6% vs a month earlier at 1.0% of float (report dated 15 Dec, neutral). Institutions added a net 1.68 pts of shares last quarter (bullish). The US dollar index is up +2.60 pts vs 20 trading days ago (bearish).",
+  "<b>Price trend is strong.</b> Price trend scores +72, unchanged from +72. MSFT closed at $457.31, down 1.1% on the day vs −0.9% for the S&P 500; it is down 0.6% over 5 trading days vs −1.5% for the S&P 500, and down 10.7% over 3 months vs −5.2% for the S&P 500. The price is 1.2% above its 200-day average (bullish) and the 50-day average is 8.4% above the 200-day (bullish). 3-month strength vs the 3 peers is −1.6 pts (neutral).",
+  "<b>The Hold call is confirmed.</b> 10 of the last 10 trading days in this zone. Closest to flipping: <b>Short interest trend</b> is +9.6% (1.0% of float) (neutral) and turns bearish if it crosses +10% (vs short interest a month earlier, report of 15 Dec); <b>Gross margin trend</b> is 67.7% vs 68.8% (−1.1 pts) (bearish) and turns neutral if it crosses −1.00 pts (vs gross margin of the 4 quarters a year earlier); <b>Earnings forecast revisions</b> is +2.5% ($24.27 vs $23.68) (neutral) and turns bullish if it crosses +3% (vs consensus EPS for the year to 2028-06-30, 90 days earlier)."
  ],
  "defects": [
   "Revenue mix: the last 363 characters of the SEC segment file were rebuilt after a browser disconnect; an independent check (6 Oct) found them identical, value for value, to an earlier full download.",
-  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 47 trading days of scores are recorded so far.",
+  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 48 trading days of scores are recorded so far.",
   "Earnings-forecast revisions (DM2) use only the year to June 2028, not the next 12 months the plan asks for. On a 12-month blend the revision was about +2.8% on 6 Oct (neutral), which would have put the score in the Hold zone. Engine fix requested from the Framework chat.",
   "The 90-day window for earnings-forecast revisions (DM2) includes 29 Jul, when Microsoft changed its data-centre accounting, so part of the forecast rise may be accounting rather than business.",
   "Peer median is pulled down by one-off 2026 investment gains at Alphabet ($99bn in the June quarter alone) and Amazon. On 2027 forecasts alone Microsoft's premium to the peers is about +11%, not +30%.",
@@ -363,7 +363,7 @@
   "Insider sales cannot be split into pre-scheduled plan sales and others.",
   "Microsoft 365 commercial cloud (DM4b) uses the constant-currency figure (14%), not Microsoft's adjusted 16%.",
   "Insider table covers the last 6 months only (Yahoo), so earlier purchases are not shown.",
-  "Own-history P/E (VL3): the reading (−27%) is 12 points past the bullish line (−15%), but a one-off OpenAI gain in the Dec-25 quarter flatters last-12-month earnings, so the true reading is somewhat closer to neutral. The template's fixed sentence ('upper end when above +15%') does not fit a -27% reading (Framework fix requested)."
+  "Own-history P/E (VL3): the reading (−28%) is 13 points past the bullish line (−15%), but a one-off OpenAI gain in the Dec-25 quarter flatters last-12-month earnings, so the true reading is somewhat closer to neutral. The template's fixed sentence ('upper end when above +15%') does not fit a -27% reading (Framework fix requested)."
  ],
  "sources": [
   "Yahoo Finance (prices, consensus, valuation, short interest, insiders)",

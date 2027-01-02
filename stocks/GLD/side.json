@@ -343,24 +343,24 @@
   }
  ],
  "valuation_plain": [],
- "lead": "SPDR Gold Shares is <b>Sell</b> (the call stands; 7 of the last 10 trading days in the Sell zone), at <b>−39</b> on a −100 to +100 scale, unchanged from −39 at the 28 Dec close.",
+ "lead": "SPDR Gold Shares is <b>Sell</b> (the call stands; 8 of the last 10 trading days in the Sell zone), at <b>−39</b> on a −100 to +100 scale, unchanged from −39 at the 29 Dec close.",
  "bullets": [
-  "<b>Price trend is very weak.</b> The price-trend score is −100, unchanged at −100. GLD closed at $324.24, down 1.5% on the day vs down 0.3% for the S&P 500; down 2.1% over 5 trading days vs up 0.6% for the S&P 500; and down 15.3% over 3 months vs down 3.3% for SPY (the S&P 500 fund), a gap of −12.0 pts. It sits 16.7% below its own 200-day average and its 50-day average is 10.2% below the 200-day, both bearish.",
-  "<b>Real yields and the dollar are a mild headwind.</b> The 10-year real interest rate is 2.87% (28 Dec), +0.08 pts vs 20 trading days earlier (2.79% on 27 Nov): neutral, and further from the +0.15 pts line where it turns bearish than yesterday (+0.14). Inflation expectations (breakeven) are 2.18%, +0.03 pts over the same window (neutral). The dollar index is up +2.42 pts vs 20 trading days earlier, which scores bearish. The Demand score is −34, unchanged from −34.",
-  "<b>Fund holdings are steady and speculators are in the middle.</b> The Liquidity score is −15, unchanged from −15. GLD's gold holdings are +0.3% vs 20 trading days earlier (neutral; it turns bullish at +1.5%) and −1.9% vs 60 trading days earlier (neutral): 1,035.5 tonnes on 29 Dec. Hedge funds hold a net long of 28.5% of gold futures open interest (21 Dec), the 45th percentile of the last 3 years (neutral). Buying volume is 0.91x selling volume over 20 trading days (neutral).",
+  "<b>Price trend is very weak.</b> The price-trend score is −100, unchanged at −100. GLD closed at $326.88, up 1.4% on the day vs down 0.9% for the S&P 500; down 1.3% over 5 trading days vs down 1.5% for the S&P 500; and down 14.6% over 3 months, 9.6 pts behind SPY (the S&P 500 fund), an improvement from a 12.0 pts gap yesterday. It sits 15.7% below its own 200-day average and its 50-day average is 10.5% below the 200-day, both bearish.",
+  "<b>Real yields and the dollar are a mild headwind.</b> The 10-year real interest rate is 2.90% (30 Dec), +0.02 pts vs 20 trading days earlier (2.88% on 1 Dec): neutral, and further from the +0.15 pts line where it turns bearish than yesterday (+0.08). Inflation expectations (breakeven) are 2.20%, +0.04 pts over the same window (2.16% on 1 Dec, neutral). The dollar index is up +2.60 pts vs 20 trading days earlier, which scores bearish. The Demand score is −34, unchanged from −34.",
+  "<b>Fund holdings are steady and speculators are in the middle.</b> The Liquidity score is −15, unchanged from −15. GLD's gold holdings are +0.4% vs 20 trading days earlier (neutral; it turns bullish at +1.5%) and −2.4% vs 60 trading days earlier (neutral; it turns bearish at −4%): 1,034.4 tonnes on 31 Dec vs 1,029.9 t on 2 Dec and 1,060.0 t on 6 Oct. Hedge funds hold a net long of 28.2% of gold futures open interest (report of 28 Dec), the 43rd percentile of the last 3 years (neutral). Buying volume is 0.93x selling volume over 20 trading days (neutral).",
   "<b>Central banks and consumers are the weak spots in demand.</b> Central-bank buying over the last 4 quarters is −20.5% vs the 4 quarters before (780 t vs 981 t, to Jun 2026): bearish. Jewellery plus bars and coins are −10.1% vs the same quarter a year earlier (585 t vs 651 t in Q2 2026): bearish.",
-  "<b>Stretch measures are neutral, and the Sell call stands.</b> The valuation (stretch) score is 0, unchanged at 0 (gold has no P/E, so it is judged against its own history): gold relative to the S&P 500 is +1.3% vs its own 10-year median (down from +3.1%), and GLD is +13.5% vs its own 200-week average (down from +15.8%). 7 of the last 10 trading days are in the Sell zone. Closest to flipping: GLD vs its 200-week average (+13.5%, bullish below 0%), GLD's 60-day holdings change (−1.9%, bearish at −4%) and the real interest rate (+0.08 pts, bearish at +0.15 pts)."
+  "<b>Stretch measures are neutral, and the Sell call stands.</b> The valuation (stretch) score is 0, unchanged at 0 (gold has no P/E, so it is judged against its own history): gold relative to the S&P 500 is +3.7% vs its own 10-year median (up from +1.3%), and GLD is +14.4% vs its own 200-week average (up from +13.5%). 8 of the last 10 trading days are in the Sell zone. Closest to flipping: GLD vs its 200-week average (+14.4%, bullish below 0%), GLD's 60-day holdings change (−2.4%, bearish at −4%) and the breakeven inflation rate's 20-day change (+0.04 pts, bullish at +0.10 pts)."
  ],
  "defects": [
-  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 49 trading days of scores are recorded so far.",
+  "The call needs 7 of the last 10 trading days in one zone before it is confirmed; 50 trading days of scores are recorded so far.",
   "The day's move breakdown keeps the stock wording: 'Sector' = SPY's move beyond the S&P 500 (near zero), 'Company-specific' = gold's own move.",
   "Today's zone does not turn on one figure alone, but central bank buying (DM4) reads -20.5% mostly because WGC moved 187 t of Q1 2026 into another category. It counts at half weight (6 of 12 points, Kenneth 1 Oct) until WGC's Q3 2026 report (~29 Oct). On WGC's first Q1 figure DM4 is neutral and the composite about -32 (still just below the -30 Sell line, so the zone would still read Sell).",
-  "10-year real rate (G-DM1) is published by FRED a day late: latest value 24 Dec.",
-  "Stretch (G-VL1): the 200-week average counts the current week twice (Yahoo repeats it), so today's +13.5% is slightly off; the corrected figure is not computed here. The score is unaffected (bearish only at 60%+); engine fix pending.",
+  "10-year real rate (G-DM1) is published by FRED a day late: latest value 30 Dec.",
+  "Stretch (G-VL1): the 200-week average counts the current week twice (Yahoo repeats it), so today's +14.4% is slightly off; the corrected figure is not computed here. The score is unaffected (bearish only at 60%+); engine fix pending.",
   "Fed odds (LQ6) use the shared engine's 28-day window and are jumpy: rise odds were 48% on 29 Sep and 34% on 30 Sep; on 29 Sep LQ6 would have read bearish (composite about -36).",
   "GLD flows (G-LQ2, G-DM3) cover GLD only, not all gold funds worldwide.",
-  "Hedge-fund positioning (G-LQ3) is weekly: latest report as of 21 Dec (the one before was 16 Dec).",
-  "Sensitivity to the S&P 500 (0.77x, last 252 trading days) is computed from daily GLD and index moves; gold has been unusually correlated with stocks in 2026.",
+  "Hedge-fund positioning (G-LQ3) is weekly: latest report as of 28 Dec (the one before was 21 Dec).",
+  "Sensitivity to the S&P 500 (0.76x, last 252 trading days) is computed from daily GLD and index moves; gold has been unusually correlated with stocks in 2026.",
   "5-year weekly replay (research/sanity_check.md): Sell readings in 2021-26 were followed by GLD +12.9% over 6 months on average vs +10.8% for all weeks; stretch at extremes was the best input, real rates the weakest."
  ],
  "sources": [
@@ -381,12 +381,12 @@
   },
   {
    "name": "Premium to gold value",
-   "value": "-0.15% at 4:15pm ET, 24 Dec (trades slightly below its gold value)",
+   "value": "-0.08% at 4:15pm ET, 31 Dec (trades slightly below its gold value)",
    "source": "SPDR daily file"
   },
   {
    "name": "Gold per share",
-   "value": "0.0916 oz on 24 Dec; falls about 0.40% a year as the fee is paid in gold",
+   "value": "0.0916 oz on 31 Dec; falls about 0.40% a year as the fee is paid in gold",
    "source": "SPDR daily file"
   }
  ],
